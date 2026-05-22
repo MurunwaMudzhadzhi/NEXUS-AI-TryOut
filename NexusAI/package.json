@@ -1,0 +1,17 @@
+{
+  "name": "nexus-ai",
+  "version": "1.0.0",
+  "description": "NEXUS AI — Unified Intelligence Platform. Integrates TechMate AI Chat, Content Generator and Sentiment Analyser into one full-stack web application powered by the Groq API.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": ["ai", "groq", "llama", "chatbot", "content-generator", "sentiment-analysis", "nlp"],
+  "author": "Week 4 Individual Project",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {}
+}

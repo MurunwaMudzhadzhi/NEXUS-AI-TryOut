@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>NEXUS AI — Unified Intelligence Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800;900&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080A0F;--bg2:#0E1018;--bg3:#141720;--bg4:#1A1E2A;--bg5:#222838;
+  --border:rgba(255,255,255,0.055);--border2:rgba(255,255,255,0.1);--border3:rgba(255,255,255,0.18);
+  --text:#ECEEf5;--text2:#8891AA;--text3:#4E576E;
+  --violet:#8B6EF0;--violet2:#7358D4;--vd:rgba(139,110,240,0.12);--vd2:rgba(139,110,240,0.06);
+  --cyan:#22D3EE;--cd:rgba(34,211,238,0.12);
+  --amber:#F5A623;--ad:rgba(245,166,35,0.12);
+  --rose:#F87171;--rd:rgba(248,113,113,0.12);
+  --green:#4ADE80;--gd:rgba(74,222,128,0.1);
+  --r:10px;--rl:14px;--rxl:18px;
+  --nw:218px;
+  --f:'Outfit',sans-serif;--m:'Space Mono',monospace;--d:'Syne',sans-serif;
+}
+html,body{height:100%;overflow:hidden}
+body{display:flex;font-family:var(--f);font-size:14px;background:var(--bg);color:var(--text);line-height:1.6}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bg5);border-radius:4px}
+/* SIDEBAR */
+#sb{width:var(--nw);flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;height:100vh;overflow:hidden;z-index:10}
+.sb-logo{display:flex;align-items:center;gap:11px;padding:19px 15px 17px;border-bottom:1px solid var(--border)}
+.lm{width:33px;height:33px;border-radius:10px;flex-shrink:0;background:linear-gradient(135deg,var(--violet),var(--cyan));display:flex;align-items:center;justify-content:center;font-family:var(--d);font-weight:900;font-size:14px;color:#fff;box-shadow:0 0 16px rgba(139,110,240,0.4)}
+.lt{font-family:var(--d);font-weight:900;font-size:14.5px;letter-spacing:-0.02em}
+.lt small{display:block;font-family:var(--m);font-size:7.5px;font-weight:400;color:var(--text3);letter-spacing:0.12em;text-transform:uppercase;margin-top:1px}
+.sb-sec{padding:11px 9px 2px}
+.sb-sec-lbl{font-size:8.5px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--text3);padding:0 7px;margin-bottom:4px}
+.ni{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:var(--r);cursor:pointer;color:var(--text2);font-size:12px;font-weight:400;transition:all 0.15s;border:1px solid transparent;margin-bottom:1px;user-select:none}
+.ni:hover{background:var(--bg3);color:var(--text)}
+.ni.active{background:var(--vd);color:var(--violet);border-color:rgba(139,110,240,0.18);font-weight:500}
+.ni-icon{font-size:13px;flex-shrink:0;width:17px;text-align:center}
+.nb{margin-left:auto;font-size:8.5px;font-weight:600;background:var(--bg5);color:var(--text3);padding:1px 5px;border-radius:20px;min-width:17px;text-align:center}
+.ni.active .nb{background:var(--vd2);color:var(--violet)}
+.sb-foot{margin-top:auto;padding:11px 9px;border-top:1px solid var(--border)}
+.xp-lbl{display:flex;justify-content:space-between;font-family:var(--m);font-size:7.5px;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:5px}
+.xp-tr{height:3px;background:var(--bg5);border-radius:2px;overflow:hidden}
+.xp-fl{height:100%;width:0%;border-radius:2px;background:linear-gradient(90deg,var(--violet),var(--cyan));transition:width 0.5s ease}
+.ns{display:flex;align-items:center;gap:6px;font-size:9.5px;color:var(--text3);margin-top:8px;padding:0 2px}
+.dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.dg{background:var(--green);box-shadow:0 0 5px var(--green)}
+.da{background:var(--amber);box-shadow:0 0 5px var(--amber)}
+.dr{background:var(--rose);box-shadow:0 0 5px var(--rose)}
+/* MAIN */
+#main{flex:1;display:flex;flex-direction:column;height:100vh;overflow:hidden;min-width:0}
+.tb{display:flex;align-items:center;justify-content:space-between;padding:0 22px;height:50px;flex-shrink:0;background:var(--bg2);border-bottom:1px solid var(--border)}
+.tb-title{font-family:var(--d);font-size:14px;font-weight:700;letter-spacing:-0.01em}
+.tb-sub{font-size:10.5px;color:var(--text3);margin-top:1px}
+.tb-right{display:flex;align-items:center;gap:7px}
+.tb-btn{display:flex;align-items:center;gap:5px;padding:5px 11px;border-radius:var(--r);border:1px solid var(--border2);background:transparent;color:var(--text2);cursor:pointer;font-family:var(--f);font-size:11px;font-weight:500;transition:all 0.15s}
+.tb-btn:hover{background:var(--bg3);color:var(--text);border-color:var(--border3)}
+.tb-btn.p{background:var(--violet);border-color:var(--violet);color:#fff;font-weight:600}
+.tb-btn.p:hover{background:var(--violet2)}
+#clk{font-family:var(--m);font-size:10px;color:var(--text3);min-width:60px;text-align:center}
+/* PAGES */
+.pg{display:none;flex:1;overflow-y:auto;flex-direction:column}
+.pg.active{display:flex}
+.ps{flex:1;overflow-y:auto}
+.pi{padding:22px;max-width:1060px}
+/* SHARED */
+.sec-title{font-size:9.5px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--text3);margin-bottom:11px;display:flex;align-items:center;gap:9px}
+.sec-title::after{content:'';flex:1;height:1px;background:var(--border)}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden}
+.pill{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:100px;font-size:9.5px;font-weight:600}
+.pv{background:var(--vd);color:var(--violet)}
+.pc{background:var(--cd);color:var(--cyan)}
+.pa{background:var(--ad);color:var(--amber)}
+.pr{background:var(--rd);color:var(--rose)}
+.pg2{background:var(--gd);color:var(--green)}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:var(--r);border:1px solid var(--border2);background:transparent;color:var(--text2);cursor:pointer;font-family:var(--f);font-size:11.5px;font-weight:500;transition:all 0.15s}
+.btn:hover{background:var(--bg3);color:var(--text);border-color:var(--border3)}
+.btn-sm{padding:4px 9px;font-size:10.5px;border-radius:8px}
+.btn-p{background:var(--violet);border-color:var(--violet);color:#fff;font-weight:600}
+.btn-p:hover{background:var(--violet2);border-color:var(--violet2)}
+.btn-d{border-color:rgba(248,113,113,0.3);color:var(--rose)}
+.btn-d:hover{background:var(--rd)}
+.btn-g{border-color:transparent}
+.btn:disabled,.btn-p:disabled,.tb-btn:disabled{opacity:0.35;cursor:not-allowed;pointer-events:none}
+input[type=text],input[type=search],select,textarea{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);color:var(--text);font-family:var(--f);font-size:12.5px;padding:7px 10px;transition:border-color 0.2s;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--border3)}
+input::placeholder,textarea::placeholder{color:var(--text3)}
+select option{background:var(--bg3)}
+textarea{resize:vertical;line-height:1.6}
+.flbl{font-size:10.5px;font-weight:500;color:var(--text2);margin-bottom:4px;display:block}
+.fg{margin-bottom:13px}
+.tgl{position:relative;width:35px;height:18px}
+.tgl input{opacity:0;width:0;height:0}
+.tgl-sl{position:absolute;inset:0;border-radius:100px;background:var(--bg5);cursor:pointer;transition:.2s}
+.tgl-sl::before{content:'';position:absolute;height:12px;width:12px;left:3px;bottom:3px;border-radius:50%;background:var(--text3);transition:.2s}
+input:checked+.tgl-sl{background:var(--violet)}
+input:checked+.tgl-sl::before{transform:translateX(17px);background:#fff}
+.empty{text-align:center;padding:40px 20px;color:var(--text3)}
+.ei{font-size:30px;margin-bottom:11px;opacity:0.28}
+.et{font-size:13.5px;color:var(--text2);font-weight:500;margin-bottom:5px}
+.es{font-size:11.5px;max-width:250px;margin:0 auto 14px;line-height:1.6}
+#tc{position:fixed;bottom:18px;right:18px;z-index:9999;display:flex;flex-direction:column;gap:6px}
+.toast{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:7px 13px;font-size:11.5px;color:var(--text);animation:tIn .18s ease;pointer-events:none;max-width:270px}
+@keyframes tIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,0.65);display:none;align-items:center;justify-content:center;z-index:1000;backdrop-filter:blur(5px)}
+.mo.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--rxl);width:490px;max-width:94vw;max-height:87vh;display:flex;flex-direction:column;animation:mIn .2s ease}
+@keyframes mIn{from{opacity:0;transform:scale(0.96)}to{opacity:1;transform:scale(1)}}
+.mh{display:flex;align-items:center;justify-content:space-between;padding:14px 19px;border-bottom:1px solid var(--border)}
+.mt{font-size:13px;font-weight:600}
+.mx{background:none;border:none;color:var(--text3);cursor:pointer;font-size:16px;line-height:1}
+.mx:hover{color:var(--text)}
+.mb{padding:18px;overflow-y:auto;flex:1}
+.mf{padding:12px 18px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:7px}
+.spin{width:26px;height:26px;border:2.5px solid var(--bg4);border-radius:50%;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* DASHBOARD */
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:18px}
+.sc{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:13px 15px;transition:border-color .2s}
+.sc:hover{border-color:var(--border2)}
+.sv{font-family:var(--d);font-size:26px;font-weight:900;letter-spacing:-0.04em;margin-bottom:2px}
+.sl{font-size:10.5px;color:var(--text3)}
+.sd{font-size:9.5px;margin-top:4px;color:var(--text3)}
+.dp{color:var(--green)}.dn{color:var(--violet)}
+.dg2{display:grid;grid-template-columns:1fr 272px;gap:16px}
+.ar{display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-bottom:1px solid var(--border)}
+.ar:last-child{border-bottom:none}
+.ai{width:27px;height:27px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.at{font-size:11.5px;font-weight:500;line-height:1.4;margin-bottom:2px}
+.am{font-size:9.5px;color:var(--text3)}
+.qa-g{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.qa-c{padding:11px;border-radius:var(--rl);border:1px solid var(--border);background:var(--bg3);cursor:pointer;transition:all .15s;text-align:left}
+.qa-c:hover{border-color:var(--border2);transform:translateY(-1px)}
+.qa-i{font-size:17px;margin-bottom:5px}
+.qa-l{font-size:11.5px;font-weight:600;margin-bottom:2px}
+.qa-s{font-size:10px;color:var(--text3)}
+.br{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.bl{font-size:10.5px;color:var(--text2);width:52px;flex-shrink:0}
+.bt{flex:1;height:5px;background:var(--bg4);border-radius:100px;overflow:hidden}
+.bf{height:100%;border-radius:100px;transition:width .7s cubic-bezier(.4,0,.2,1)}
+.bv{font-size:10px;color:var(--text3);width:18px;text-align:right}
+.mr{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--border)}
+.mr:last-child{border-bottom:none}
+.mi{font-size:16px}
+.mn2{font-size:11.5px;font-weight:600;margin-bottom:1px}
+.ms{font-size:9.5px;color:var(--text3)}
+.mp{font-size:10px;font-family:var(--m);color:var(--violet)}
+.ptr{height:2.5px;background:var(--bg4);border-radius:2px;overflow:hidden;margin-top:3px}
+.pfl{height:100%;border-radius:2px}
+/* SPLASH */
+#splash{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;z-index:500;transition:opacity .3s ease}
+#splash.hid{opacity:0;pointer-events:none}
+.sp-brand{font-family:var(--d);font-size:clamp(2rem,5vw,3.6rem);font-weight:900;letter-spacing:-0.03em;background:linear-gradient(135deg,#fff 30%,var(--violet) 70%,var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sp-sub{font-family:var(--m);font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--text3)}
+.sg2{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;width:min(470px,88vw);margin-top:5px}
+.sc2{background:var(--bg2);border:1.5px solid var(--border);border-radius:var(--rl);padding:16px 15px;cursor:pointer;transition:all .2s;text-align:left}
+.sc2:hover{transform:translateY(-2px)}
+.sc2:nth-child(1):hover{border-color:var(--cyan)}
+.sc2:nth-child(2):hover{border-color:var(--violet)}
+.sc2:nth-child(3):hover{border-color:var(--rose)}
+.sc2:nth-child(4):hover{border-color:var(--green)}
+.si{font-size:22px;margin-bottom:6px}
+.sn{font-family:var(--d);font-weight:700;font-size:12px;margin-bottom:3px}
+.sd2{font-size:10px;color:var(--text3);line-height:1.5}
+/* CHAT */
+#pg-chat{flex-direction:column}
+.cl{display:flex;flex:1;overflow:hidden}
+#cs{width:196px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+.csb{display:flex;align-items:center;gap:7px;padding:10px 12px;border-bottom:1px solid var(--border);cursor:pointer;transition:.15s}
+.csb:hover{background:var(--bg3)}
+.csi{font-size:15px}
+.csn{font-size:11.5px;font-weight:600;flex:1}
+.css2{font-family:var(--m);font-size:7.5px;color:var(--text3)}
+.cn{padding:7px 6px;flex:1;overflow-y:auto}
+.cn-lbl{font-family:var(--m);font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);padding:0 4px;margin-bottom:3px;margin-top:5px}
+.cn-btn{display:flex;align-items:center;gap:7px;width:100%;padding:6px 7px;border-radius:var(--r);border:none;background:none;color:var(--text2);font-family:var(--f);font-size:11.5px;cursor:pointer;transition:all .15s;text-align:left;margin-bottom:1px}
+.cn-btn:hover{background:var(--bg3);color:var(--text)}
+.cn-btn.active{background:var(--vd);color:var(--violet)}
+.cx{padding:8px 12px 11px;border-top:1px solid var(--border)}
+.cx-r{display:flex;justify-content:space-between;font-family:var(--m);font-size:7.5px;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.cm{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.cp{display:none;flex:1;flex-direction:column;overflow:hidden}
+.cp.active{display:flex}
+#ma{flex:1;overflow-y:auto;padding:12px 15px;display:flex;flex-direction:column;gap:8px}
+.msg{display:flex;gap:7px;max-width:800px;animation:mfIn .2s ease}
+@keyframes mfIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.msg.u{flex-direction:row-reverse;align-self:flex-end}
+.mav{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.msg.b .mav{background:linear-gradient(135deg,var(--violet),var(--cyan));color:#fff;font-family:var(--m)}
+.msg.u .mav{background:var(--bg4);color:var(--text3)}
+.mbu{padding:9px 12px;border-radius:11px;font-size:12px;line-height:1.7;max-width:560px}
+.msg.b .mbu{background:var(--bg3);border:1px solid var(--border);border-top-left-radius:4px}
+.msg.u .mbu{background:linear-gradient(135deg,var(--violet),var(--violet2));color:#fff;border-top-right-radius:4px}
+.mbu code{background:rgba(255,255,255,0.09);border-radius:4px;padding:.1em .32em;font-family:var(--m);font-size:.81em;color:var(--cyan)}
+.msg.u .mbu code{background:rgba(0,0,0,.22);color:rgba(255,255,255,.85)}
+.mbu pre{background:rgba(0,0,0,.5);border:1px solid var(--border);border-radius:8px;padding:8px 10px;margin-top:6px;overflow-x:auto;font-size:10.5px}
+.mbu pre code{background:none;padding:0;color:var(--cyan)}
+.mbu ul,.mbu ol{padding-left:15px;margin-top:3px}
+.mbu li{margin-bottom:2px}
+.mbu strong{color:var(--cyan);font-weight:600}
+.msg.u .mbu strong{color:rgba(255,255,255,.9)}
+.td{display:flex;gap:4px;align-items:center;padding:2px 0}
+.td span{width:5px;height:5px;background:var(--text3);border-radius:50%;animation:b2 1.2s infinite}
+.td span:nth-child(2){animation-delay:.2s}
+.td span:nth-child(3){animation-delay:.4s}
+@keyframes b2{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-4px)}}
+.ca{padding:6px 13px;display:flex;flex-wrap:wrap;gap:5px;border-top:1px solid var(--border);flex-shrink:0}
+.chip{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:100px;padding:3px 10px;font-size:10px;color:var(--text2);cursor:pointer;font-family:var(--f);transition:all .15s}
+.chip:hover{border-color:var(--violet);color:var(--violet)}
+.cia{display:flex;gap:7px;padding:8px 13px 12px;border-top:1px solid var(--border);flex-shrink:0}
+#ci{flex:1;background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:8px 11px;color:var(--text);font-family:var(--f);font-size:12px;resize:none;min-height:36px;max-height:110px;outline:none;transition:border-color .2s;line-height:1.5}
+#ci:focus{border-color:var(--violet)}
+#ci::placeholder{color:var(--text3)}
+#csb2{width:36px;height:36px;background:linear-gradient(135deg,var(--violet),var(--cyan));border:none;border-radius:10px;color:#fff;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s}
+#csb2:hover{opacity:.88;transform:scale(1.04)}
+#csb2:disabled{opacity:.3;cursor:default;transform:none}
+.psc{flex:1;overflow-y:auto;padding:16px}
+/* QUIZ */
+.qs{max-width:540px;margin:0 auto;text-align:center;padding:14px 0}
+.qs h3{font-family:var(--d);font-size:1.3rem;font-weight:800;margin-bottom:7px}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:5px;margin-bottom:12px}
+.tb2{background:var(--bg3);border:1.5px solid var(--border);border-radius:9px;padding:7px;font-family:var(--f);font-size:10.5px;color:var(--text2);cursor:pointer;transition:all .15s}
+.tb2:hover,.tb2.sel{border-color:var(--violet);color:var(--violet)}
+.df{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.db{padding:4px 12px;border-radius:100px;border:1px solid var(--border);background:none;font-family:var(--f);font-size:10.5px;color:var(--text2);cursor:pointer;transition:all .15s}
+.db:hover,.db.sel{border-color:var(--violet);color:var(--violet)}
+.ob{display:flex;align-items:flex-start;gap:7px;background:var(--bg3);border:1.5px solid var(--border);border-radius:10px;padding:9px 12px;font-family:var(--f);font-size:12px;color:var(--text);text-align:left;line-height:1.5;cursor:pointer;transition:all .15s;width:100%;margin-bottom:6px}
+.ob:hover:not(:disabled){border-color:var(--violet);background:rgba(139,110,240,0.05)}
+.ol{width:20px;height:20px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:9.5px;flex-shrink:0;transition:all .15s}
+.ob.ok{border-color:var(--green);background:rgba(74,222,128,0.08)}
+.ob.ok .ol{background:var(--green);border-color:var(--green);color:#000}
+.ob.wg{border-color:var(--rose);background:rgba(248,113,113,0.08)}
+.ob.wg .ol{background:var(--rose);border-color:var(--rose);color:#fff}
+.ex{background:rgba(255,255,255,.03);border-left:3px solid var(--violet);border-radius:0 8px 8px 0;padding:8px 11px;margin-top:8px;font-size:11.5px;color:var(--text2);line-height:1.6;display:none}
+.ex.show{display:block}
+.ex strong{color:var(--violet)}
+.rsb{font-family:var(--d);font-size:4.8rem;font-weight:900;line-height:1;margin:8px 0 4px;background:linear-gradient(135deg,var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.rbk{background:var(--bg3);border:1px solid var(--border);border-radius:11px;padding:12px;margin-bottom:13px;text-align:left}
+.rbr{display:flex;justify-content:space-between;font-size:12px;padding:4px 0}
+.rbv{color:var(--violet);font-weight:600;font-family:var(--m)}
+/* RESOURCES / ROADMAP */
+.rc-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-bottom:18px}
+.rc{background:var(--bg3);border:1px solid var(--border);border-radius:11px;padding:11px;transition:all .15s}
+.rc:hover{border-color:var(--border2);transform:translateY(-1px)}
+.rt{font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--violet);margin-bottom:3px;font-family:var(--m)}
+.rn{font-weight:600;font-size:11.5px;margin-bottom:3px}
+.rd2{font-size:10.5px;color:var(--text3);line-height:1.5}
+.pr{display:flex;gap:13px;margin-bottom:14px;max-width:660px}
+.pd{font-size:10px;flex-shrink:0}
+.pti{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.pdot{width:30px;height:30px;border-radius:50%;border:2px solid var(--violet);display:flex;align-items:center;justify-content:center;font-family:var(--d);font-weight:800;font-size:11px;color:var(--violet);background:var(--bg);flex-shrink:0}
+.pln{flex:1;width:2px;background:var(--border);margin:3px 0}
+.pcard{background:var(--bg3);border:1px solid var(--border);border-radius:11px;padding:12px 14px;flex:1}
+.ptitle{font-family:var(--d);font-weight:700;font-size:12.5px;margin-bottom:2px}
+.pdur{font-family:var(--m);font-size:8px;color:var(--violet);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.ptasks{list-style:none;display:flex;flex-direction:column;gap:3px}
+.ptasks li{font-size:10.5px;color:var(--text2);display:flex;gap:5px;line-height:1.5}
+.ptasks li::before{content:'▸';color:var(--violet);flex-shrink:0}
+/* GENERATOR */
+#pg-gen{flex-direction:column}
+.gl{display:grid;grid-template-columns:214px 1fr;flex:1;overflow:hidden}
+.gsb{background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+.gsbt{padding:11px 9px 8px;border-bottom:1px solid var(--border)}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--bg3);border-radius:var(--r);padding:3px}
+.mb2{border:none;background:transparent;cursor:pointer;padding:6px 3px;border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .15s;color:var(--text2)}
+.mb2:hover{background:var(--bg4);color:var(--text)}
+.mb2.active.mt{background:var(--ad);color:var(--amber)}
+.mb2.active.mc{background:var(--cd);color:var(--cyan)}
+.mb2.active.mi2{background:var(--rd);color:var(--rose)}
+.mbi{font-size:14px}
+.mbl{font-size:8px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.gls{flex:1;overflow-y:auto;padding:8px 6px}
+.gll{font-size:8.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);padding:0 4px;margin-bottom:4px;margin-top:2px}
+.pp{width:100%;text-align:left;border:1px solid var(--border);background:transparent;cursor:pointer;padding:6px 7px;border-radius:var(--r);margin-bottom:2px;color:var(--text2);font-family:var(--f);font-size:10.5px;line-height:1.4;transition:all .15s;display:flex;align-items:flex-start;gap:4px}
+.pp:hover{background:var(--bg3);color:var(--text);border-color:var(--border2)}
+.ppi{flex-shrink:0;font-size:10px;margin-top:1px}
+.gm{display:flex;flex-direction:column;overflow:hidden}
+.giz{padding:15px 19px 10px;border-bottom:1px solid var(--border);flex-shrink:0}
+.git{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.gil{font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);display:flex;align-items:center;gap:6px}
+.gs2{display:flex;align-items:center;gap:6px}
+.gs2 select{width:auto;font-size:10.5px;padding:3px 7px}
+#gpi{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--rl);color:var(--text);font-family:var(--f);font-size:12.5px;line-height:1.6;padding:10px 12px;resize:none;min-height:82px;max-height:150px;transition:border-color .2s;outline:none}
+#gpi:focus{border-color:var(--border3)}
+#gpi::placeholder{color:var(--text3)}
+.gif{display:flex;align-items:center;justify-content:space-between;margin-top:7px}
+.gcc{font-size:10px;color:var(--text3)}
+.gbtn{display:flex;align-items:center;gap:5px;padding:7px 15px;border-radius:var(--r);border:none;cursor:pointer;font-family:var(--f);font-size:12px;font-weight:600;transition:all .17s}
+.gbtn:disabled{opacity:.35;cursor:not-allowed}
+.gbtn.bt{background:var(--amber);color:#0c0e14}
+.gbtn.bc{background:var(--cyan);color:#0c0e14}
+.gbtn.bi{background:var(--rose);color:#fff}
+.gbtn:not(:disabled):hover{filter:brightness(1.1);transform:translateY(-1px)}
+.go{flex:1;overflow-y:auto;padding:16px 19px}
+.ge{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--text3);text-align:center}
+.ge-i{font-size:34px;opacity:.18}
+.rc2{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;animation:fu .28s ease}
+@keyframes fu{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.rch{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--bg3);border-bottom:1px solid var(--border)}
+.rcm{display:flex;align-items:center;gap:7px;font-size:10.5px;color:var(--text3)}
+.rca{display:flex;gap:4px}
+.rcb{padding:14px 16px}
+.rct{font-size:12.5px;line-height:1.8;color:var(--text);white-space:pre-wrap;word-break:break-word}
+.rcc{font-family:var(--m);font-size:11px;line-height:1.7;color:var(--text);white-space:pre;overflow-x:auto}
+.rcf{display:flex;gap:11px;padding:6px 12px;border-top:1px solid var(--border);background:var(--bg3)}
+.rcs{font-size:9.5px;color:var(--text3)}
+.rcs span{color:var(--text2);font-weight:500}
+.ab{background:var(--ad);border:1px solid rgba(245,166,35,.2);border-radius:var(--r);padding:7px 12px;margin-bottom:11px;display:flex;align-items:center;gap:7px;font-size:11.5px;display:none}
+.ab a{color:var(--amber);cursor:pointer;text-decoration:underline}
+/* LIBRARY */
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:10px}
+.lc{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;cursor:pointer;transition:all .15s}
+.lc:hover{border-color:var(--border2);transform:translateY(-1px)}
+.lch{padding:8px 11px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:var(--bg3)}
+.lcb{padding:9px 11px}
+.lcp{font-size:11px;color:var(--text2);line-height:1.5;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lcpv{font-size:10.5px;color:var(--text3);line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lcf{padding:6px 11px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.lct{font-size:9.5px;color:var(--text3)}
+.lca{display:flex;gap:3px;opacity:0;transition:opacity .15s}
+.lc:hover .lca{opacity:1}
+.lt2{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.lt2 input[type=search]{flex:1}
+/* PROMPTS */
+.pg3{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:9px}
+.prc{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;transition:all .15s}
+.prc:hover{border-color:var(--border2)}
+.prch{padding:8px 11px;display:flex;align-items:center;gap:7px;border-bottom:1px solid var(--border);background:var(--bg3)}
+.prci{font-size:14px}
+.prcn{font-size:11.5px;font-weight:600;flex:1}
+.prcb{padding:9px 11px;font-size:11px;color:var(--text2);line-height:1.55}
+.prcf{padding:7px 11px;border-top:1px solid var(--border);display:flex;gap:4px;flex-wrap:wrap}
+/* SENTIMENT */
+#pg-sen{flex-direction:column}
+.sl2{flex:1;display:flex;overflow:hidden}
+.sic{width:310px;flex-shrink:0;border-right:1px solid var(--border);display:flex;flex-direction:column;background:var(--bg2)}
+.sih{padding:11px 13px;border-bottom:1px solid var(--border);font-family:var(--m);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);display:flex;justify-content:space-between;align-items:center}
+.sib{flex:1;padding:12px 13px;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
+#si{flex:1;min-height:105px;font-size:12px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--rl);padding:10px 12px;color:var(--text);resize:none;outline:none;transition:border-color .2s;line-height:1.65}
+#si:focus{border-color:var(--violet)}
+#si::placeholder{color:var(--text3);font-style:italic}
+.st{display:flex;background:var(--bg4);border-radius:9px;padding:3px;gap:3px}
+.stb{flex:1;padding:4px 5px;border:none;background:transparent;border-radius:7px;font-family:var(--m);font-size:8.5px;color:var(--text3);cursor:pointer;transition:all .15s;letter-spacing:.04em;text-transform:uppercase}
+.stb.active{background:var(--bg2);color:var(--violet)}
+.ssl{display:flex;flex-direction:column;gap:4px}
+.sslb{font-family:var(--m);font-size:8px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase}
+.ssg{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.ssb{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:5px 7px;font-family:var(--f);font-size:9.5px;color:var(--text3);cursor:pointer;text-align:left;transition:all .15s;line-height:1.4}
+.ssb:hover{border-color:var(--violet);color:var(--violet)}
+.sab{padding:8px 14px;border-radius:10px;border:1px solid var(--violet);background:var(--vd);color:var(--violet);font-family:var(--m);font-size:9px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:5px}
+.sab:hover{background:var(--violet);color:#fff}
+.sab:disabled{opacity:.35;cursor:not-allowed}
+.sr{flex:1;overflow-y:auto;padding:16px 18px}
+.se{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--text3);text-align:center;opacity:.55}
+.sei{font-size:42px;opacity:.28}
+.sv2{background:linear-gradient(135deg,var(--bg2),var(--bg3));border:1px solid var(--border2);border-radius:var(--rxl);padding:16px 18px;display:flex;align-items:center;gap:16px;margin-bottom:13px}
+.sem{font-size:40px;line-height:1;flex-shrink:0}
+.ssl2{font-family:var(--d);font-size:1.75rem;font-weight:900;letter-spacing:-0.03em;margin-bottom:3px}
+.sib2{display:inline-block;font-family:var(--m);font-size:8px;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border-radius:3px;margin-bottom:6px}
+.scp{font-family:var(--m);font-size:1.4rem;font-weight:700;color:var(--text3);margin-left:auto;text-align:right;flex-shrink:0}
+.scp small{display:block;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+.sgr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.scd{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:12px 13px}
+.scdl{font-family:var(--m);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-bottom:8px}
+.ssr{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.ssn{font-size:10px;color:var(--text2);width:44px;flex-shrink:0;text-transform:capitalize}
+.sst{flex:1;height:3px;background:var(--bg4);border-radius:2px;overflow:hidden}
+.ssf{height:100%;border-radius:2px;transition:width .6s ease}
+.ssv{font-family:var(--m);font-size:9px;color:var(--text2);width:28px;text-align:right}
+.et2{background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:8px 10px;margin-bottom:5px}
+.et2t{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.et2n{font-family:var(--m);font-size:8.5px;letter-spacing:.08em;text-transform:capitalize;color:var(--text2)}
+.et2v{font-family:var(--m);font-size:9.5px;font-weight:600}
+.et2tr{height:2.5px;background:var(--bg5);border-radius:2px;overflow:hidden}
+.et2fl{height:100%;border-radius:2px;transition:width .5s ease}
+.kwc{display:flex;flex-wrap:wrap;gap:4px}
+.kwt{font-family:var(--m);font-size:9px;padding:2px 8px;border-radius:20px;border:1px solid}
+.ssum{font-size:12px;line-height:1.7;color:var(--text2)}
+.sntr{display:flex;align-items:flex-start;gap:7px;padding:6px 0;border-bottom:1px solid var(--border)}
+.sntr:last-child{border-bottom:none}
+.snti{width:2.5px;border-radius:2px;flex-shrink:0;margin-top:4px}
+.sntx{font-size:11.5px;line-height:1.55;color:var(--text2);flex:1}
+.snts{font-family:var(--m);font-size:9px;color:var(--text3);flex-shrink:0;margin-top:2px}
+.aspr{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)}
+.aspr:last-child{border-bottom:none}
+.aspn{font-size:11.5px;color:var(--text)}
+.tnc{display:flex;flex-wrap:wrap;gap:5px}
+.tnt{font-family:var(--m);font-size:9px;padding:2px 7px;border-radius:4px;background:var(--vd);color:var(--violet);border:1px solid rgba(139,110,240,.2)}
+.shi{padding:12px 13px;border-top:1px solid var(--border);flex-shrink:0}
+.shil{font-family:var(--m);font-size:7.5px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.shic{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:5px 8px;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:6px;margin-bottom:3px}
+.shic:hover{border-color:var(--violet)}
+.shid{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.shit{font-size:10px;color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+/* REPORT */
+.rph{background:linear-gradient(135deg,#0d0f1a,var(--bg2));border:1px solid var(--border2);border-radius:var(--rxl);padding:24px;margin-bottom:18px;position:relative;overflow:hidden}
+.rph::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(139,110,240,.06),rgba(34,211,238,.04))}
+.rphl{font-family:var(--m);font-size:8.5px;color:var(--cyan);letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px;position:relative}
+.rpht{font-family:var(--d);font-size:clamp(1.4rem,3vw,2.2rem);font-weight:900;letter-spacing:-0.04em;line-height:1;margin-bottom:6px;background:linear-gradient(135deg,#fff 40%,var(--violet) 80%,var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;position:relative}
+.rphs{font-size:12px;color:var(--text2);max-width:480px;line-height:1.7;position:relative}
+.rkg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.rk{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:13px 15px}
+.rki{font-size:17px;margin-bottom:6px}
+.rkv{font-family:var(--d);font-size:1.9rem;font-weight:900;letter-spacing:-0.04em;margin-bottom:2px}
+.rkl{font-size:10px;color:var(--text3)}
+.rcg2{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:18px}
+.rcc2{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden}
+.rch2{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;border-bottom:1px solid var(--border);background:var(--bg3)}
+.rct2{font-family:var(--m);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text3)}
+.rbg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.ecrd{background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:11px 12px;margin-bottom:6px}
+.elbl{font-family:var(--m);font-size:7.5px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;display:flex;align-items:center;gap:4px}
+.eq{font-size:11.5px;color:var(--text2);line-height:1.6;font-style:italic}
+.esc{font-family:var(--m);font-size:9px;margin-top:4px}
+.cleg{display:flex;gap:9px;flex-wrap:wrap}
+.cleg-i{display:flex;align-items:center;gap:4px;font-family:var(--m);font-size:8px;color:var(--text3)}
+.cleg-d{width:7px;height:7px;border-radius:2px}
+table{width:100%;border-collapse:collapse}
+th{font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);padding:7px 10px;border-bottom:1px solid var(--border);text-align:left}
+td{padding:8px 10px;border-bottom:1px solid var(--border);font-size:12px;color:var(--text2);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.01)}
+/* CASE STUDY */
+.csh{background:linear-gradient(135deg,var(--bg3),var(--bg2));border:1px solid var(--border2);border-radius:var(--rxl);padding:24px 26px;margin-bottom:20px;position:relative;overflow:hidden}
+.csh::before{content:'';position:absolute;top:-50px;right:-50px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(139,110,240,0.07),transparent 70%)}
+.cshtg{font-family:var(--m);font-size:8.5px;color:var(--violet);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.csht{font-family:var(--d);font-size:clamp(1.2rem,2.6vw,1.9rem);font-weight:900;letter-spacing:-0.03em;line-height:1.1;margin-bottom:8px}
+.cshd{font-size:12.5px;color:var(--text2);max-width:520px;line-height:1.7}
+.csmeta{display:flex;gap:16px;margin-top:13px;flex-wrap:wrap}
+.csmi{font-size:10.5px;color:var(--text3)}
+.csmi strong{color:var(--text2);font-weight:500}
+.exc{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;margin-bottom:8px}
+.exh{padding:8px 12px;background:var(--bg3);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.exn{font-size:9px;font-weight:600;color:var(--text3);font-family:var(--m)}
+.ext{font-size:12px;font-weight:600}
+.exb{display:grid;grid-template-columns:1fr 1fr}
+.exc2{padding:10px 12px}
+.exc2:first-child{border-right:1px solid var(--border)}
+.excl{font-family:var(--m);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:5px}
+.exp2{font-family:var(--m);font-size:10.5px;color:var(--text2);line-height:1.6;background:var(--bg3);border-radius:var(--r);padding:7px 9px}
+.exsc{display:flex;align-items:center;gap:7px;margin-top:6px}
+.str{flex:1;height:4px;background:var(--bg4);border-radius:100px;overflow:hidden}
+.sfl{height:100%;border-radius:100px}
+.svl{font-size:10px;font-weight:600;width:30px;text-align:right;font-family:var(--m)}
+.fnc{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:11px 12px;margin-bottom:5px;display:flex;align-items:flex-start;gap:9px}
+.fni{font-size:14px;flex-shrink:0;margin-top:1px}
+.fnt{font-size:12px;font-weight:600;margin-bottom:2px}
+.fnd{font-size:11px;color:var(--text2);line-height:1.6}
+/* SETTINGS */
+.setl{display:grid;grid-template-columns:172px 1fr;gap:16px}
+.setnv{display:flex;flex-direction:column;gap:2px}
+.setnvi{padding:7px 9px;border-radius:var(--r);cursor:pointer;font-size:12px;color:var(--text2);transition:all .15s}
+.setnvi:hover{background:var(--bg3);color:var(--text)}
+.setnvi.active{background:var(--vd);color:var(--violet);font-weight:500}
+.setp{display:none}
+.setp.active{display:block}
+.sets{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);margin-bottom:12px;overflow:hidden}
+.setst{font-size:12px;font-weight:600;padding:10px 14px;border-bottom:1px solid var(--border);background:var(--bg3)}
+.setsb{padding:13px}
+.setr{display:flex;align-items:flex-start;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);gap:15px}
+.setr:last-child{border-bottom:none;padding-bottom:0}
+.setrl{font-size:12px;font-weight:500;margin-bottom:2px}
+.setrd{font-size:10.5px;color:var(--text3);line-height:1.5}
+.dz{background:rgba(248,113,113,.04);border-color:rgba(248,113,113,.2)}
+.dz .setst{color:var(--rose)}
+.akr{display:flex;gap:6px;margin-top:6px}
+.ksr{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:11px;color:var(--text3)}
+</style>
+</head>
+<body>
+<!-- SPLASH -->
+<div id="splash">
+  <div class="sp-brand">NEXUS AI</div>
+  <div class="sp-sub">Unified Intelligence Platform · Week 4 Final Project</div>
+  <div style="font-size:12px;color:var(--text2)">Choose your TechMate study stream to begin</div>
+  <div class="sg2">
+    <div class="sc2" onclick="selectStream('network')"><div class="si">🌐</div><div class="sn">Network Management</div><div class="sd2">IP, routing, subnetting, Cisco, OSI</div></div>
+    <div class="sc2" onclick="selectStream('software')"><div class="si">💻</div><div class="sn">Software Development</div><div class="sd2">Code, algorithms, OOP, APIs, Git</div></div>
+    <div class="sc2" onclick="selectStream('security')"><div class="si">🔐</div><div class="sn">Cybersecurity</div><div class="sd2">CIA triad, attacks, cryptography, OWASP</div></div>
+    <div class="sc2" onclick="selectStream('cloud')"><div class="si">☁️</div><div class="sn">Cloud Computing</div><div class="sd2">AWS, Docker, Kubernetes, CI/CD, DevOps</div></div>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<div id="sb" style="display:none">
+  <div class="sb-logo"><div class="lm">N</div><div class="lt">NEXUS AI<small>Unified Platform</small></div></div>
+  <div class="sb-sec"><div class="sb-sec-lbl">Overview</div>
+    <div class="ni active" data-page="dashboard" onclick="nav('dashboard')"><span class="ni-icon">⊞</span>Dashboard</div>
+  </div>
+  <div class="sb-sec"><div class="sb-sec-lbl">TechMate AI</div>
+    <div class="ni" data-page="chat" onclick="nav('chat')"><span class="ni-icon">💬</span>AI Chat</div>
+    <div class="ni" data-page="quiz" onclick="nav('quiz')"><span class="ni-icon">🧠</span>Quiz Me<span class="nb" id="xpBadge">0</span></div>
+    <div class="ni" data-page="resources" onclick="nav('resources')"><span class="ni-icon">📚</span>Resources</div>
+    <div class="ni" data-page="roadmap" onclick="nav('roadmap')"><span class="ni-icon">🗺️</span>Roadmap</div>
+  </div>
+  <div class="sb-sec"><div class="sb-sec-lbl">Content Studio</div>
+    <div class="ni" data-page="generate" onclick="nav('generate')"><span class="ni-icon">✦</span>Generator</div>
+    <div class="ni" data-page="library" onclick="nav('library')"><span class="ni-icon">◫</span>Library<span class="nb" id="libBadge">0</span></div>
+    <div class="ni" data-page="prompts" onclick="nav('prompts')"><span class="ni-icon">◈</span>Prompts<span class="nb" id="promptsBadge">18</span></div>
+  </div>
+  <div class="sb-sec"><div class="sb-sec-lbl">Sentiment</div>
+    <div class="ni" data-page="sentiment" onclick="nav('sentiment')"><span class="ni-icon">◉</span>Analyser</div>
+    <div class="ni" data-page="report" onclick="nav('report')"><span class="ni-icon">📊</span>Insights Report</div>
+  </div>
+  <div class="sb-sec"><div class="sb-sec-lbl">Portfolio</div>
+    <div class="ni" data-page="casestudy" onclick="nav('casestudy')"><span class="ni-icon">📋</span>Case Study</div>
+    <div class="ni" data-page="settings" onclick="nav('settings')"><span class="ni-icon">⊙</span>Settings</div>
+  </div>
+  <div class="sb-foot">
+    <div class="xp-lbl"><span>XP</span><span id="xpTxt">0/100</span></div>
+    <div class="xp-tr"><div class="xp-fl" id="xpBar"></div></div>
+    <div class="ns"><span class="dot da" id="sDot"></span><span id="sLbl">Connecting…</span></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="main" style="display:none">
+
+<!-- DASHBOARD -->
+<div id="pg-dashboard" class="pg active" style="flex-direction:column">
+  <div class="tb"><div><div class="tb-title">Dashboard</div><div class="tb-sub">Welcome to NEXUS AI</div></div>
+  <div class="tb-right"><span id="clk"></span><button class="tb-btn" onclick="toggleTheme()">🌙 Theme</button><button class="tb-btn p" onclick="nav('generate')">✦ Generate</button></div></div>
+  <div class="ps"><div class="pi">
+    <div class="sg">
+      <div class="sc"><div style="font-size:16px;margin-bottom:6px">✦</div><div class="sv" id="d-g">0</div><div class="sl">Generations</div><div class="sd dn" id="d-gd">Start creating →</div></div>
+      <div class="sc"><div style="font-size:16px;margin-bottom:6px">💬</div><div class="sv" id="d-c">0</div><div class="sl">Chat Messages</div><div class="sd" id="d-cd" style="color:var(--text3)">—</div></div>
+      <div class="sc"><div style="font-size:16px;margin-bottom:6px">🧠</div><div class="sv" id="d-q">0</div><div class="sl">Quiz XP</div><div class="sd dp">Keep going!</div></div>
+      <div class="sc"><div style="font-size:16px;margin-bottom:6px">◉</div><div class="sv" id="d-s">0</div><div class="sl">Texts Analysed</div><div class="sd" id="d-sd" style="color:var(--text3)">—</div></div>
+    </div>
+    <div class="dg2">
+      <div>
+        <div class="sec-title">Recent Activity</div>
+        <div class="card"><div style="padding:5px 12px" id="dashRecent"><div class="empty" style="padding:20px"><div class="ei">◫</div><div class="et">No activity yet</div><div class="es">Generate content, chat or analyse text to see activity.</div></div></div></div>
+        <div class="sec-title" style="margin-top:16px">Content Usage</div>
+        <div class="card"><div style="padding:12px 14px">
+          <div class="br"><span class="bl" style="color:var(--amber)">Text</span><div class="bt"><div class="bf" id="bT" style="background:var(--amber);width:0%"></div></div><span class="bv" id="bTV">0</span></div>
+          <div class="br"><span class="bl" style="color:var(--cyan)">Code</span><div class="bt"><div class="bf" id="bC" style="background:var(--cyan);width:0%"></div></div><span class="bv" id="bCV">0</span></div>
+          <div class="br" style="margin-bottom:0"><span class="bl" style="color:var(--rose)">Image</span><div class="bt"><div class="bf" id="bI" style="background:var(--rose);width:0%"></div></div><span class="bv" id="bIV">0</span></div>
+        </div></div>
+      </div>
+      <div>
+        <div class="sec-title">Quick Actions</div>
+        <div class="qa-g" style="margin-bottom:16px">
+          <div class="qa-c" onclick="nav('chat')"><div class="qa-i">💬</div><div class="qa-l">AI Chat</div><div class="qa-s">Ask TechMate</div></div>
+          <div class="qa-c" onclick="nav('generate')"><div class="qa-i">✦</div><div class="qa-l">Generate</div><div class="qa-s">Text, code, images</div></div>
+          <div class="qa-c" onclick="nav('sentiment')"><div class="qa-i">◉</div><div class="qa-l">Sentiment</div><div class="qa-s">Analyse any text</div></div>
+          <div class="qa-c" onclick="nav('quiz')"><div class="qa-i">🧠</div><div class="qa-l">Quiz</div><div class="qa-s">Test your knowledge</div></div>
+        </div>
+        <div class="sec-title">Modules</div>
+        <div class="card"><div style="padding:6px 12px">
+          <div class="mr"><span class="mi">💬</span><div style="flex:1"><div class="mn2">TechMate AI Chat</div><div class="ms">4 streams · quiz · resources</div><div class="ptr"><div class="pfl" style="background:var(--violet);width:100%"></div></div></div><span class="mp">Live</span></div>
+          <div class="mr"><span class="mi">✦</span><div style="flex:1"><div class="mn2">Content Generator</div><div class="ms">Text · code · image AI</div><div class="ptr"><div class="pfl" style="background:var(--amber);width:100%"></div></div></div><span class="mp">Live</span></div>
+          <div class="mr"><span class="mi">◉</span><div style="flex:1"><div class="mn2">Sentiment Analyser</div><div class="ms">8-emotion Plutchik engine</div><div class="ptr"><div class="pfl" style="background:var(--cyan);width:100%"></div></div></div><span class="mp">Live</span></div>
+        </div></div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- CHAT -->
+<div id="pg-chat" class="pg">
+  <div class="tb"><div><div class="tb-title">💬 TechMate AI</div><div class="tb-sub" id="csLabel">Network Management Assistant</div></div>
+  <div class="tb-right"><button class="tb-btn" onclick="clearChat()">🗑 Clear</button><button class="tb-btn" onclick="showSplash()">↺ Switch Stream</button></div></div>
+  <div class="cl">
+    <div id="cs">
+      <div class="csb" onclick="showSplash()"><span class="csi" id="csIcon">🌐</span><span class="csn" id="csName">Network</span><span class="css2">↺</span></div>
+      <div class="cn">
+        <div class="cn-lbl">Panels</div>
+        <button class="cn-btn active" onclick="showCP('chatP',this)">💬 AI Chat</button>
+        <button class="cn-btn" onclick="showCP('quizP',this)">🧠 Quiz Me</button>
+        <button class="cn-btn" onclick="showCP('resP',this)">📚 Resources</button>
+        <button class="cn-btn" onclick="showCP('rmP',this)">🗺️ Roadmap</button>
+      </div>
+      <div class="cx"><div class="cx-r"><span>XP</span><span id="cxTxt">0/100</span></div><div class="xp-tr"><div class="xp-fl" id="cxBar"></div></div></div>
+    </div>
+    <div class="cm">
+      <div class="cp active" id="chatP">
+        <div id="ma"></div>
+        <div id="chipsArea" class="ca"></div>
+        <div class="cia"><textarea id="ci" placeholder="Ask anything about your stream…" rows="1"></textarea><button id="csb2" onclick="sendMsg()">➤</button></div>
+      </div>
+      <div class="cp" id="quizP">
+        <div class="tb" style="border-bottom:1px solid var(--border)"><div class="tb-title">🧠 Quiz Me</div><span class="pill pv">🏆 <span id="qXP">0</span> XP</span></div>
+        <div class="psc" id="quizC"></div>
+      </div>
+      <div class="cp" id="resP">
+        <div class="tb" style="border-bottom:1px solid var(--border)"><div class="tb-title">📚 Resources</div></div>
+        <div class="psc" id="resC"></div>
+      </div>
+      <div class="cp" id="rmP">
+        <div class="tb" style="border-bottom:1px solid var(--border)"><div class="tb-title">🗺️ Roadmap</div></div>
+        <div class="psc" id="rmC"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STANDALONE PAGES -->
+<div id="pg-quiz" class="pg" style="flex-direction:column">
+  <div class="tb"><div class="tb-title">🧠 Quiz Me</div><div class="tb-right"><span class="pill pv">🏆 <span id="sXP">0</span> XP</span></div></div>
+  <div class="ps"><div class="pi" id="quizPC"></div></div>
+</div>
+<div id="pg-resources" class="pg" style="flex-direction:column">
+  <div class="tb"><div class="tb-title">📚 Study Resources</div></div>
+  <div class="ps"><div class="pi" id="resPC"></div></div>
+</div>
+<div id="pg-roadmap" class="pg" style="flex-direction:column">
+  <div class="tb"><div class="tb-title">🗺️ Project Roadmap</div></div>
+  <div class="ps"><div class="pi" id="rmPC"></div></div>
+</div>
+
+<!-- GENERATOR -->
+<div id="pg-generate" class="pg">
+  <div class="tb"><div><div class="tb-title">✦ Content Generator</div><div class="tb-sub" id="genML">Text mode</div></div>
+  <div class="tb-right"><button class="tb-btn" onclick="clearGen()">⟳ Clear</button><button class="tb-btn" id="saveBtn" style="display:none" onclick="saveCurrentLib()">◫ Save</button></div></div>
+  <div class="gl">
+    <div class="gsb">
+      <div class="gsbt">
+        <div class="gll" style="padding:0 0 5px">Mode</div>
+        <div class="mg">
+          <button class="mb2 mt active" onclick="setMode('text')"><span class="mbi">✍️</span><span class="mbl">Text</span></button>
+          <button class="mb2 mc" onclick="setMode('code')"><span class="mbi">💻</span><span class="mbl">Code</span></button>
+          <button class="mb2 mi2" onclick="setMode('image')"><span class="mbi">🎨</span><span class="mbl">Image</span></button>
+        </div>
+      </div>
+      <div class="gls" id="genLib"></div>
+    </div>
+    <div class="gm">
+      <div class="giz">
+        <div id="apiBanner" class="ab"><span>🔑</span><div>No API key — <a onclick="nav('settings');setSetTab('api')">Settings → API Key</a></div></div>
+        <div class="git">
+          <div class="gil">Prompt <span id="mPill" class="pill pa">Text</span></div>
+          <div class="gs2">
+            <label style="font-size:10px;color:var(--text3)">Tone</label>
+            <select id="gTone"><option>Professional</option><option>Casual</option><option>Creative</option><option>Technical</option><option>Concise</option></select>
+            <label style="font-size:10px;color:var(--text3)">Length</label>
+            <select id="gLen"><option>Medium</option><option>Short</option><option>Long</option></select>
+          </div>
+        </div>
+        <textarea id="gpi" placeholder="Describe what you want to create…" oninput="gCC()" onkeydown="gKD(event)"></textarea>
+        <div class="gif">
+          <span class="gcc" id="gCC2">0 chars · Enter to generate</span>
+          <button class="gbtn bt" id="gBtn" onclick="runGen()"><span id="gBIcon">✦</span><span id="gBTxt">Generate</span></button>
+        </div>
+      </div>
+      <div class="go" id="gOut">
+        <div class="ge"><div class="ge-i">✦</div><div style="font-size:13px;font-weight:500;color:var(--text2);margin-bottom:4px">Ready to generate</div><div style="font-size:11.5px">Pick a template or type a prompt</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LIBRARY -->
+<div id="pg-library" class="pg" style="flex-direction:column">
+  <div class="tb"><div><div class="tb-title">◫ Content Library</div><div class="tb-sub">All saved generations</div></div>
+  <div class="tb-right"><button class="tb-btn" onclick="exportLib()">⬇ Export</button><button class="tb-btn btn-d" onclick="clearLib()">✕ Clear All</button></div></div>
+  <div class="ps"><div class="pi">
+    <div class="lt2"><input type="search" id="libSrch" placeholder="🔍 Search…" oninput="renderLib()"><select id="libFlt" onchange="renderLib()" style="width:105px"><option value="">All</option><option value="text">✍️ Text</option><option value="code">💻 Code</option><option value="image">🎨 Image</option></select></div>
+    <div id="libGrid" class="lg"></div>
+  </div></div>
+</div>
+
+<!-- PROMPTS -->
+<div id="pg-prompts" class="pg" style="flex-direction:column">
+  <div class="tb"><div class="tb-title">◈ Prompt Manager</div><div class="tb-right"><button class="tb-btn p" onclick="openAddPM()">+ Add Prompt</button></div></div>
+  <div class="ps"><div class="pi">
+    <div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap">
+      <button class="btn btn-p btn-sm" id="pf-all" onclick="filterPr('all')">All <span id="ptAll" class="pill pv" style="margin-left:2px">18</span></button>
+      <button class="btn btn-sm" id="pf-text" onclick="filterPr('text')">✍️ Text</button>
+      <button class="btn btn-sm" id="pf-code" onclick="filterPr('code')">💻 Code</button>
+      <button class="btn btn-sm" id="pf-image" onclick="filterPr('image')">🎨 Image</button>
+      <button class="btn btn-sm" id="pf-custom" onclick="filterPr('custom')">⭐ Custom</button>
+    </div>
+    <div id="prGrid" class="pg3"></div>
+  </div></div>
+</div>
+
+<!-- SENTIMENT -->
+<div id="pg-sentiment" class="pg">
+  <div class="tb"><div><div class="tb-title">◉ Sentiment Analyser</div><div class="tb-sub" id="senML">Standard analysis</div></div>
+  <div class="tb-right"><div style="font-size:10px;color:var(--text3);display:flex;align-items:center;gap:5px"><span class="dot dg"></span>AI-Powered Engine</div></div></div>
+  <div class="sl2">
+    <div class="sic">
+      <div class="sih"><span>Input Text</span><span id="senWC">0 words</span></div>
+      <div class="sib">
+        <textarea id="si" placeholder="Paste any text — review, tweet, feedback — to analyse its emotional content…" oninput="sWC()"></textarea>
+        <div>
+          <div class="sslb" style="margin-bottom:5px">Analysis Mode</div>
+          <div class="st">
+            <button class="stb active" onclick="setSM('standard',this)">Standard</button>
+            <button class="stb" onclick="setSM('deep',this)">Deep Dive</button>
+            <button class="stb" onclick="setSM('aspect',this)">Aspect</button>
+          </div>
+        </div>
+        <div class="ssl">
+          <div class="sslb">Quick samples</div>
+          <div class="ssg">
+            <button class="ssb" onclick="loadSS(0)">⭐ 5-star review</button>
+            <button class="ssb" onclick="loadSS(1)">😡 Complaint</button>
+            <button class="ssb" onclick="loadSS(2)">🤔 Mixed feedback</button>
+            <button class="ssb" onclick="loadSS(3)">📰 News excerpt</button>
+          </div>
+        </div>
+        <button class="sab" id="senBtn" onclick="runSen()">◉ Analyse Text</button>
+      </div>
+      <div class="shi" id="senHist" style="display:none">
+        <div class="shil">Recent analyses</div>
+        <div id="senHistC"></div>
+      </div>
+    </div>
+    <div class="sr" id="senRes">
+      <div class="se"><div class="sei">◉</div><div style="font-size:13px;font-weight:500;color:var(--text2);margin-bottom:4px">Ready to analyse</div><div style="font-size:11.5px">Enter text and press Analyse</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- REPORT -->
+<div id="pg-report" class="pg" style="flex-direction:column">
+  <div class="tb"><div><div class="tb-title">📊 Insights Report</div><div class="tb-sub">30-review corpus analysis</div></div>
+  <div class="tb-right"><button class="tb-btn" onclick="expReport()">⬇ Export HTML</button></div></div>
+  <div class="ps"><div class="pi" id="repInner"></div></div>
+</div>
+
+<!-- CASE STUDY -->
+<div id="pg-casestudy" class="pg" style="flex-direction:column">
+  <div class="tb"><div class="tb-title">📋 Prompt Engineering Case Study</div>
+  <div class="tb-right"><button class="tb-btn" onclick="expCS()">⬇ Export HTML</button></div></div>
+  <div class="ps"><div class="pi" style="max-width:800px" id="csInner"></div></div>
+</div>
+
+<!-- SETTINGS -->
+<div id="pg-settings" class="pg" style="flex-direction:column">
+  <div class="tb"><div class="tb-title">⊙ Settings</div><div class="tb-right"><button class="tb-btn p" onclick="saveSet()">✓ Save All</button></div></div>
+  <div class="ps"><div class="pi">
+    <div class="setl">
+      <div class="setnv">
+        <div class="setnvi active" onclick="setSetTab('general')">General</div>
+        <div class="setnvi" onclick="setSetTab('api')">API Key</div>
+        <div class="setnvi" onclick="setSetTab('gen')">Generation</div>
+        <div class="setnvi" onclick="setSetTab('data')">Data</div>
+      </div>
+      <div>
+        <div class="setp active" id="sp-general">
+          <div class="sets"><div class="setst">Project Info</div><div class="setsb">
+            <div class="fg"><label class="flbl">Your Name</label><input type="text" id="s-name" placeholder="Student name"></div>
+            <div class="fg"><label class="flbl">Platform</label><input type="text" value="NEXUS AI — Unified Intelligence Platform" readonly style="opacity:.45"></div>
+          </div></div>
+          <div class="sets"><div class="setst">Behaviour</div><div class="setsb">
+            <div class="setr"><div><div class="setrl">Auto-save generations</div><div class="setrd">Save every generation to the library automatically.</div></div><label class="tgl"><input type="checkbox" id="s-auto" checked><span class="tgl-sl"></span></label></div>
+            <div class="setr"><div><div class="setrl">Show generation stats</div><div class="setrd">Display timing and word count after each generation.</div></div><label class="tgl"><input type="checkbox" id="s-stats" checked><span class="tgl-sl"></span></label></div>
+          </div></div>
+        </div>
+        <div class="setp" id="sp-api">
+          <div class="sets"><div class="setst">🔑 Groq API Key</div><div class="setsb">
+            <p style="font-size:11.5px;color:var(--text2);line-height:1.6;margin-bottom:10px">NEXUS AI uses the <strong style="color:var(--text)">Groq API</strong> (free). Get your key at <strong style="color:var(--violet)">console.groq.com</strong> — it's instant and free.</p>
+            <div class="fg"><label class="flbl">Paste your Groq key</label>
+              <div class="akr"><input type="text" id="s-key" placeholder="gsk_…"><button class="btn btn-p btn-sm" onclick="saveKey()">Save</button></div>
+              <div class="ksr"><span class="dot da" id="keyDot"></span><span id="keyTxt">Not set</span><span id="keyTag" style="margin-left:auto;font-size:9px;color:var(--text3)"></span></div>
+            </div>
+          </div></div>
+        </div>
+        <div class="setp" id="sp-gen">
+          <div class="sets"><div class="setst">Generation</div><div class="setsb">
+            <div class="fg"><label class="flbl">Model</label><select id="s-model"><option value="llama-3.3-70b-versatile">Llama 3.3 70B (best)</option><option value="llama-3.1-8b-instant">Llama 3.1 8B (fast)</option><option value="mixtral-8x7b-32768">Mixtral 8x7B</option></select></div>
+            <div class="fg"><label class="flbl">Max Tokens</label><select id="s-tok"><option value="800">800</option><option value="1000" selected>1000</option><option value="1500">1500</option><option value="2000">2000</option></select></div>
+            <div class="fg"><label class="flbl">Default Tone</label><select id="s-tone"><option>Professional</option><option>Casual</option><option>Creative</option><option>Technical</option></select></div>
+          </div></div>
+        </div>
+        <div class="setp" id="sp-data">
+          <div class="sets"><div class="setst">Export</div><div class="setsb">
+            <div class="setr"><div><div class="setrl">Export Library</div><div class="setrd">Download all saved generations as JSON.</div></div><button class="btn btn-sm" onclick="exportLib()">⬇ Export</button></div>
+            <div class="setr"><div><div class="setrl">Export Prompts</div><div class="setrd">Download custom prompt templates.</div></div><button class="btn btn-sm" onclick="exportPrompts()">⬇ Export</button></div>
+          </div></div>
+          <div class="sets dz"><div class="setst">Danger Zone</div><div class="setsb">
+            <div class="setr"><div><div class="setrl">Reset All Data</div><div class="setrd">Delete all library, prompts and settings permanently.</div></div><button class="btn btn-sm btn-d" onclick="resetAll()">✕ Reset</button></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</div>
+</div><!-- #main -->
+
+<!-- MODALS -->
+<div class="mo" id="viewMo" onclick="if(event.target===this)closeMo('viewMo')">
+  <div class="modal"><div class="mh"><div class="mt" id="viewMoT">View Generation</div><button class="mx" onclick="closeMo('viewMo')">✕</button></div>
+  <div class="mb" id="viewMoB"></div>
+  <div class="mf"><button class="btn" onclick="copyMo()">⎘ Copy</button><button class="btn btn-p" onclick="regenMo()">↗ Reuse Prompt</button></div></div>
+</div>
+<div class="mo" id="addPMo" onclick="if(event.target===this)closeMo('addPMo')">
+  <div class="modal"><div class="mh"><div class="mt">Add Custom Prompt</div><button class="mx" onclick="closeMo('addPMo')">✕</button></div>
+  <div class="mb">
+    <div class="fg"><label class="flbl">Name</label><input type="text" id="np-n" placeholder="My prompt name"></div>
+    <div class="fg"><label class="flbl">Mode</label><select id="np-m"><option value="text">✍️ Text</option><option value="code">💻 Code</option><option value="image">🎨 Image</option></select></div>
+    <div class="fg"><label class="flbl">Icon</label><input type="text" id="np-i" maxlength="2" style="width:64px" placeholder="⭐"></div>
+    <div class="fg"><label class="flbl">Prompt Text</label><textarea id="np-p" rows="5" placeholder="Write your prompt template…"></textarea></div>
+  </div>
+  <div class="mf"><button class="btn" onclick="closeMo('addPMo')">Cancel</button><button class="btn btn-p" onclick="saveNewPr()">Save Prompt</button></div></div>
+</div>
+<div id="tc"></div>
+<script>
+// ════════════════════════════════════════════════
+//  NEXUS AI · Unified Intelligence Platform
+//  TechMate Chat · Content Generator · Sentiment
+// ════════════════════════════════════════════════
+const DB={get:(k,d)=>{try{const v=localStorage.getItem('nx_'+k);return v?JSON.parse(v):d}catch{return d}},set:(k,v)=>{try{localStorage.setItem('nx_'+k,JSON.stringify(v))}catch{}}};
+const libDB={get:()=>DB.get('lib',[]),set:v=>DB.set('lib',v)};
+const prmDB={get:()=>DB.get('prm',[]),set:v=>DB.set('prm',v)};
+const setDB={get:()=>DB.get('set',{}),set:v=>DB.set('set',v)};
+
+let stream='network',page='dashboard',chatHist=[],xp=0,quizXP=0;
+let quizQs=[],curQ=0,corrAns=0,answered=false,topic=null,diff='easy',tmrInt=null,tmrSec=0;
+let genMode='text',genBusy=false,lastOut=null,curViewItem=null;
+let senMode='standard',senHist=[],senBusy=false;
+let totalChats=0,totalSen=0,SERVER=false,pfilt='all';
+
+const STREAMS={network:{name:'Network Management',lbl:'Network',icon:'🌐'},software:{name:'Software Development',lbl:'Software',icon:'💻'},security:{name:'Cybersecurity',lbl:'Security',icon:'🔐'},cloud:{name:'Cloud Computing',lbl:'Cloud',icon:'☁️'}};
+const SYSP={
+  network:`You are TechMate AI, a friendly IT tutor for Network Management students. Help with IP addressing, subnetting, OSI model, routing protocols (OSPF/RIP/BGP), VLANs, DNS, DHCP, Cisco IOS. Use code blocks for commands. 150-250 words. Be encouraging.`,
+  software:`You are TechMate AI, a friendly IT tutor for Software Development students. Help with Python, JavaScript, Java, OOP (4 pillars), data structures, algorithms, SQL, REST APIs, Git, SDLC. Use code blocks with language labels. Explain WHY. 150-250 words.`,
+  security:`You are TechMate AI, a friendly cybersecurity tutor. Help with CIA triad, attack types (phishing/SQLi/MITM/DDoS), OWASP Top 10, cryptography (AES/RSA/TLS), firewalls, ethical hacking methodology. Stress ethical use. 150-250 words.`,
+  cloud:`You are TechMate AI, a friendly cloud computing tutor. Help with AWS/Azure services, cloud models (IaaS/PaaS/SaaS), Docker, Kubernetes, CI/CD, IAM, auto-scaling, serverless. Use real service names. 150-250 words.`
+};
+const CHIPS={
+  network:['Explain subnetting','OSI model layers','What is a VLAN?','DHCP vs static IP','Troubleshoot no internet'],
+  software:['Explain OOP principles','What is recursion?','REST vs GraphQL','Git cheat sheet','What is Big O notation?'],
+  security:['What is SQL injection?','Explain CIA triad','How does TLS work?','OWASP Top 10 list','Explain DDoS attacks'],
+  cloud:['AWS vs Azure','What is serverless?','Docker vs VM','IAM best practices','Explain CI/CD pipeline']
+};
+const WELCOME={
+  network:`Hey! I'm **TechMate AI** — your Network Management assistant 🌐\n\nI can help you with:\n- **Subnetting** and IP addressing\n- **OSI model** (7 layers) and protocols\n- **Routing protocols** (OSPF, RIP, BGP)\n- **Cisco IOS** commands and configs\n- **VLANs**, DNS, DHCP\n\nWhat do you want to learn today?`,
+  software:`Hey! I'm **TechMate AI** — your Software Development assistant 💻\n\nI can help you with:\n- **OOP** — Encapsulation, Inheritance, Polymorphism, Abstraction\n- **Data structures** and algorithm complexity\n- **SQL** and REST API design\n- **Git** workflows and SDLC phases\n\nWhat are you working on?`,
+  security:`Hey! I'm **TechMate AI** — your Cybersecurity assistant 🔐\n\nI can help you with:\n- **CIA Triad** and security fundamentals\n- **Attack types** — phishing, SQLi, MITM, DDoS\n- **OWASP Top 10** vulnerabilities\n- **Cryptography** — AES, RSA, TLS/HTTPS\n\nWhat topic can I break down for you?`,
+  cloud:`Hey! I'm **TechMate AI** — your Cloud Computing assistant ☁️\n\nI can help you with:\n- **AWS and Azure** services and comparisons\n- **Cloud models** — IaaS, PaaS, SaaS\n- **Docker and Kubernetes** basics\n- **CI/CD** pipelines and DevOps practices\n\nWhat cloud concept can I help you master?`
+};
+const RES={
+  network:[{t:'Free Course',n:'Cisco NetAcad',d:'Official CCNA courses, Packet Tracer labs and certification paths.'},{t:'Practice',n:'Packet Tracer',d:'Simulate real networks — configure routers, switches, test protocols.'},{t:'YouTube',n:'Professor Messer',d:'Free CompTIA Network+ video series, highly recommended.'},{t:'Reference',n:'Subnet Calculator',d:'subnet.xyz — verify subnetting calculations instantly.'},{t:'Book',n:'Kurose & Ross',d:'Computer Networking: Top-Down Approach — gold standard textbook.'},{t:'Certification',n:'CompTIA Network+',d:'Vendor-neutral entry-level networking certification.'}],
+  software:[{t:'Interactive',n:'freeCodeCamp',d:'Free full-stack curriculum with certificates.'},{t:'Practice',n:'LeetCode',d:'Algorithm and data structure challenges for interview prep.'},{t:'Reference',n:'MDN Web Docs',d:'Definitive reference for HTML, CSS and JavaScript.'},{t:'Free Course',n:'CS50 Harvard',d:'Intro CS course covering C, Python, SQL and web development.'},{t:'Tool',n:'GitHub',d:'Push every project — it becomes your living portfolio.'},{t:'Practice',n:'The Odin Project',d:'Free open-source full-stack curriculum with real projects.'}],
+  security:[{t:'Platform',n:'TryHackMe',d:'Guided, beginner-friendly cybersecurity learning paths.'},{t:'Practice',n:'HackTheBox',d:'Real penetration testing machines and CTF challenges.'},{t:'Reference',n:'OWASP Top 10',d:'Industry standard list of web application security risks.'},{t:'Free Course',n:'Cybrary',d:'Free courses for CompTIA Security+, CEH and CISSP.'},{t:'Tool',n:'Kali Linux',d:'Standard pen-testing OS with Nmap, Metasploit, Wireshark.'},{t:'Certification',n:'CompTIA Security+',d:'Entry-level, widely-recognised cybersecurity certification.'}],
+  cloud:[{t:'Official',n:'AWS Skill Builder',d:'Free AWS training with guided labs and assessments.'},{t:'Free Account',n:'AWS Free Tier',d:'12 months of free tier access — build real cloud projects.'},{t:'Course',n:'A Cloud Guru',d:'Video courses for AWS, Azure and GCP with live labs.'},{t:'Certification',n:'AWS Cloud Practitioner',d:'Entry-level AWS cert. Best starting point for cloud.'},{t:'Reference',n:'AWS Architecture Center',d:'Official reference architectures and best practices.'},{t:'Tool',n:'Docker Desktop',d:'Run containers locally. Essential for any DevOps skill.'}]
+};
+const RM=[
+  {ph:1,t:'Foundation & Planning',d:'Week 1–2',tasks:['Define scope: Chat, Generator, Sentiment modules','Create GitHub repo with main/dev/feature branches','Agree on stack: Node.js + Groq API','Wireframe each module and navigation flow','Set up .env config and API key management']},
+  {ph:2,t:'TechMate AI Chat',d:'Week 2–3',tasks:['Build stream selection splash (4 stream cards)','Implement sidebar + panel switching architecture','Integrate Groq via /api/chat with system prompts','Build quiz engine with timer, scoring and XP','Add resources and roadmap panels per stream']},
+  {ph:3,t:'Content Generator',d:'Week 3–4',tasks:['Build text/code/image mode switcher with templates','Create 18 built-in prompt templates across 3 modes','Integrate Groq via /api/generate with tone/length','Build content library: save, search, export','Add custom prompt manager for user templates']},
+  {ph:4,t:'Sentiment Analyser',d:'Week 4–5',tasks:['Build 3-mode analyser: standard, deep, aspect','Integrate Groq via /api/sentiment for AI extraction','Render 8-emotion Plutchik profile with bar charts','Build sentence-level breakdown and keyword cloud','Pre-generate insights report with Chart.js']},
+  {ph:5,t:'Integration & Portfolio Polish',d:'Week 5–6',tasks:['Unify all modules under NEXUS AI dashboard','Write prompt engineering case study (6 A/B tests)','Deploy to Render/Railway with GROQ_API_KEY env','Write README.md with setup guide and screenshots','Record 5-minute portfolio demo video']}
+];
+const QD={
+  network:{topics:['IP & Subnetting','OSI Model','Routing Protocols','VLANs','DNS & DHCP','Network Security'],questions:{
+    easy:[
+      {q:'How many layers does the OSI model have?',o:['5','6','7','8'],a:2,e:'The OSI model has <strong>7 layers</strong>: Physical, Data Link, Network, Transport, Session, Presentation, Application.'},
+      {q:'Which protocol automatically assigns IP addresses?',o:['DNS','DHCP','FTP','HTTP'],a:1,e:'<strong>DHCP</strong> automatically assigns IP addresses, subnet masks and gateways to network devices.'},
+      {q:'Which device operates at OSI Layer 3?',o:['Hub','Switch','Router','Repeater'],a:2,e:'A <strong>Router</strong> operates at Layer 3 (Network) using IP addresses to route packets between networks.'},
+      {q:'What class is 192.168.1.1?',o:['Class A','Class B','Class C','Class D'],a:2,e:'<strong>Class C</strong> covers 192.0.0.0–223.255.255.255. 192.168.x.x is a private Class C range.'},
+      {q:'What does DNS stand for?',o:['Data Network System','Domain Name System','Dynamic Name Service','Direct Network Server'],a:1,e:'<strong>DNS</strong> (Domain Name System) translates domain names into IP addresses.'}
+    ],
+    medium:[
+      {q:'Subnet mask for /26?',o:['255.255.255.192','255.255.255.128','255.255.255.224','255.255.255.240'],a:0,e:'A /26 borrows 2 bits from host: last octet = 11000000 = 192. Mask: <strong>255.255.255.192</strong>.'},
+      {q:'Which routing protocol uses Dijkstra SPF?',o:['RIP','EIGRP','OSPF','BGP'],a:2,e:'<strong>OSPF</strong> uses Dijkstra\'s Shortest Path First — a link-state protocol building a full topology map.'},
+      {q:'Usable hosts in a /28?',o:['14','16','30','32'],a:0,e:'/28: 2^4=16 total. Minus network + broadcast = <strong>14 usable hosts</strong>.'},
+      {q:'What does ARP do?',o:['Maps IP to MAC','Assigns IP addresses','Routes between networks','Translates domain names'],a:0,e:'<strong>ARP</strong> resolves a known IP address to its corresponding MAC address on the local network.'},
+      {q:'VLANs operate at which OSI layer?',o:['Layer 1','Layer 2','Layer 3','Layer 4'],a:1,e:'<strong>VLANs</strong> operate at Layer 2 using IEEE 802.1Q tagging to logically segment switched networks.'}
+    ],
+    hard:[
+      {q:'In Cisco BGP, which attribute is evaluated first?',o:['MED','Weight','Local Preference','AS Path'],a:1,e:'Cisco BGP order: <strong>Weight</strong> (Cisco-only, highest wins) → Local Preference → Locally originated → AS Path → Origin → MED.'},
+      {q:'Purpose of OSPF Designated Router on broadcast networks?',o:['Encrypts OSPF traffic','Reduces LSA flooding by centralising adjacencies','Assigns IPs','Connects OSPF areas'],a:1,e:'The <strong>DR</strong> reduces adjacencies from O(n²) to O(n) — all routers only form adjacency with DR and BDR.'}
+    ]
+  }},
+  software:{topics:['OOP','Data Structures','Algorithms','Databases','Web Dev','Git & SDLC'],questions:{
+    easy:[
+      {q:'What does OOP stand for?',o:['Object Oriented Programming','Open Operational Process','Ordered Object Protocol','Output Oriented Programming'],a:0,e:'<strong>OOP</strong> = Object-Oriented Programming. Code is organised into objects with data (attributes) and behaviour (methods).'},
+      {q:'Which is NOT one of the 4 OOP pillars?',o:['Encapsulation','Compilation','Inheritance','Polymorphism'],a:1,e:'The 4 OOP pillars: <strong>Encapsulation, Abstraction, Inheritance, Polymorphism</strong>. Compilation is a build process, not OOP.'},
+      {q:'Git command to save changes to local repo?',o:['git push','git save','git commit','git store'],a:2,e:'<code>git commit</code> saves a snapshot of staged changes to the <strong>local</strong> repo. <code>git push</code> sends to remote.'},
+      {q:'A function that calls itself is called?',o:['A loop','A recursive function','An iterator','A callback'],a:1,e:'A <strong>recursive function</strong> calls itself with a modified argument until reaching a base case.'},
+      {q:'SQL stands for?',o:['Simple Query Language','Structured Query Language','Sequential Query Logic','Standard Queue Language'],a:1,e:'<strong>SQL</strong> = Structured Query Language — used to create, read, update and delete data in relational databases.'}
+    ],
+    medium:[
+      {q:'Time complexity of binary search?',o:['O(n)','O(n²)','O(log n)','O(1)'],a:2,e:'<strong>Binary search</strong> is O(log n) — each step halves the search space. Requires sorted array.'},
+      {q:'Which HTTP method is safe AND idempotent?',o:['POST','PUT','DELETE','GET'],a:3,e:'<strong>GET</strong> is safe (no side effects) and idempotent (same result repeated). POST is neither; PUT is idempotent only.'},
+      {q:'Difference between == and === in JavaScript?',o:['No difference','== checks value; === checks value AND type','=== checks value only','=== is for objects only'],a:1,e:'<strong>==</strong> does type coercion. <strong>===</strong> strict: checks value AND type. Always prefer ===.'},
+      {q:'What does a foreign key do?',o:['Uniquely identifies rows','Links tables via PK in another table','Encrypts columns','Speeds queries'],a:1,e:'A <strong>foreign key</strong> references the primary key of another table, enforcing referential integrity.'},
+      {q:'Space complexity of merge sort?',o:['O(1)','O(log n)','O(n)','O(n log n)'],a:2,e:'Merge sort time: O(n log n). Space: <strong>O(n)</strong> for auxiliary arrays used during merging.'}
+    ],
+    hard:[
+      {q:'What does the Dependency Inversion Principle state?',o:['Hide internal data','High-level modules depend on abstractions, not concretions','Never repeat yourself','Always use dynamic types'],a:1,e:'<strong>DIP</strong> (SOLID): High-level modules depend on abstractions (interfaces), enabling loose coupling and testability.'},
+      {q:'CAP theorem states?',o:['All systems need Caching, Availability, Performance','Can only guarantee 2 of: Consistency, Availability, Partition tolerance','CAP = Cloud, API, Protocol','All three always achievable'],a:1,e:'<strong>CAP</strong>: A distributed system can guarantee at most 2 of 3: Consistency, Availability, Partition Tolerance.'}
+    ]
+  }},
+  security:{topics:['CIA Triad','Attack Types','Cryptography','Firewalls','Ethical Hacking','Compliance'],questions:{
+    easy:[
+      {q:'CIA triad stands for?',o:['Cyber Intelligence Agency','Confidentiality, Integrity, Availability','Central Information Architecture','Compliance, Integration, Authorisation'],a:1,e:'The <strong>CIA Triad</strong>: Confidentiality (authorised access), Integrity (data unaltered), Availability (systems accessible).'},
+      {q:'What attack tricks users into revealing sensitive info?',o:['Brute Force','DDoS','Phishing','SQL Injection'],a:2,e:'<strong>Phishing</strong> uses fake trusted communication to steal credentials, passwords or financial data.'},
+      {q:'What does HTTPS use to secure web traffic?',o:['FTP','SSL/TLS','VPN','SSH'],a:1,e:'<strong>HTTPS</strong> uses <strong>TLS</strong> (Transport Layer Security) to encrypt all data between browser and server.'},
+      {q:'Best example of MFA?',o:['Very long password','Password + SMS code','Two different passwords','Biometrics only'],a:1,e:'<strong>MFA</strong> combines 2+ factors: something you know (password), have (phone), or are (biometric).'},
+      {q:'What is a firewall?',o:['Software speeding up network','System monitoring/controlling traffic by rules','A backup tool','A type of antivirus'],a:1,e:'A <strong>firewall</strong> monitors and filters network traffic using predefined rules between trusted and untrusted networks.'}
+    ],
+    medium:[
+      {q:'What is a Man-in-the-Middle attack?',o:['Brute-forcing a server','Attacker secretly intercepts communication between two parties','Installing malware remotely','Guessing passwords'],a:1,e:'In <strong>MITM</strong>, the attacker intercepts and potentially alters communications between two parties who think they\'re talking directly.'},
+      {q:'Symmetric vs asymmetric encryption?',o:['No difference','Symmetric: one shared key; Asymmetric: public/private pair','Asymmetric always faster','Symmetric uses public keys'],a:1,e:'<strong>Symmetric</strong> (AES): one key, fast. <strong>Asymmetric</strong> (RSA): public/private pair, solves key distribution but slower.'},
+      {q:'What is a zero-day vulnerability?',o:['Bug fixed on discovery','Flaw unknown to vendor, no patch exists yet','Vulnerability 24 hours old','A type of DoS'],a:1,e:'A <strong>zero-day</strong> is unknown to the vendor — zero days to prepare a patch. Extremely dangerous.'}
+    ],
+    hard:[
+      {q:'Purpose of a DMZ in network architecture?',o:['Encrypts internal traffic','Hosts public-facing services isolated from internal network','Stores encrypted backups','Runs vulnerability scans'],a:1,e:'A <strong>DMZ</strong> hosts public services (web, email) in isolation — a breach doesn\'t expose the internal LAN.'}
+    ]
+  }},
+  cloud:{topics:['Cloud Models','AWS','Virtualisation','Security','DevOps','Scaling'],questions:{
+    easy:[
+      {q:'IaaS stands for?',o:['Internet as a Service','Infrastructure as a Service','Integration as a Service','Information as a Service'],a:1,e:'<strong>IaaS</strong> = Infrastructure as a Service. Providers offer virtualised compute, storage and networking (AWS EC2, Azure VMs).'},
+      {q:'Which AWS service stores objects like images?',o:['EC2','RDS','S3','Lambda'],a:2,e:'<strong>Amazon S3</strong> (Simple Storage Service) is object storage with 11 nines durability for backups, static sites and media.'},
+      {q:'Serverless means?',o:['No physical servers','Deploy code without managing server infrastructure','Servers are free','On-premises only'],a:1,e:'<strong>Serverless</strong>: you deploy code (functions) without provisioning servers. Provider handles all infrastructure. Example: AWS Lambda.'},
+      {q:'AWS VPC stands for?',o:['Virtual Private Cloud — isolated network','Very Powerful Computer','Virtual Public Connection','Variable Pricing Calculator'],a:0,e:'A <strong>VPC</strong> (Virtual Private Cloud) is a logically isolated virtual network with your own IP ranges, subnets and routing.'},
+      {q:'Main benefit of auto-scaling?',o:['Always reduces cost','Adjusts capacity based on demand','Encrypts data at rest','Speeds up databases'],a:1,e:'<strong>Auto-scaling</strong> dynamically adds instances when demand rises and removes them when it drops.'}
+    ],
+    medium:[
+      {q:'Vertical vs horizontal scaling?',o:['No difference','Vertical = add instances; Horizontal = upgrade one','Vertical = upgrade one machine (CPU/RAM); Horizontal = add more instances','Vertical always cheaper'],a:2,e:'<strong>Vertical</strong> (scale up): add CPU/RAM to one machine. <strong>Horizontal</strong> (scale out): add more instances. Horizontal preferred for resilience.'},
+      {q:'Docker containerises?',o:['Physical servers','App and all dependencies into portable isolated unit','Database backups only','Network configs'],a:1,e:'<strong>Docker</strong> packages an app with its entire runtime (code, libraries, config) into a container that runs identically anywhere.'},
+      {q:'AWS IAM principle of least privilege?',o:['Give all users admin','Grant only minimum permissions needed','Single IAM user for all','Rotate passwords daily'],a:1,e:'<strong>Least privilege</strong>: grant only the permissions a user or service needs — nothing more. Limits breach impact.'}
+    ],
+    hard:[
+      {q:'RTO vs RPO in disaster recovery?',o:['Same thing','RTO = max acceptable recovery time; RPO = max acceptable data loss','RPO = max recovery time; RTO = data loss','Both measure recovery time'],a:1,e:'<strong>RTO</strong> = how long you can be down. <strong>RPO</strong> = how much data loss is acceptable. Both critical for DR planning.'},
+      {q:'Kubernetes is primarily used for?',o:['SQL databases','Container orchestration — deployment, scaling, management','Network monitoring','DNS management'],a:1,e:'<strong>Kubernetes (K8s)</strong> automates deployment, scaling, load balancing and lifecycle management of containerised apps.'}
+    ]
+  }}
+};
+const BUILTIN={
+  text:[
+    {id:'bt1',icon:'📣',name:'Product launch',mode:'text',builtin:true,prompt:'You are a SaaS copywriter. Write a compelling product launch announcement for an AI-powered productivity app targeting remote workers. Include a hook, 3 key benefits in bullet points, and a clear CTA. Tone: confident and benefit-first.'},
+    {id:'bt2',icon:'📝',name:'Blog post intro',mode:'text',builtin:true,prompt:'You are a tech journalist. Write an engaging 150-word blog post introduction about how AI is transforming creative work in 2025. Start with a thought-provoking question. Tone: smart and conversational, no hype.'},
+    {id:'bt3',icon:'📧',name:'Cold email',mode:'text',builtin:true,prompt:'Write a cold outreach email from a freelance UI/UX designer to a Series A startup. Under 100 words. Friendly, confident, no fluff. Include subject line and a specific ask for a 15-minute call.'},
+    {id:'bt4',icon:'🐦',name:'5 viral tweets',mode:'text',builtin:true,prompt:'Generate 5 original tweet ideas about AI tools for indie creators. Punchy, insightful, under 200 characters each. No hashtags. Format: numbered list.'},
+    {id:'bt5',icon:'📖',name:'Short story opening',mode:'text',builtin:true,prompt:'Write the opening 200-word paragraph of a literary short story set in a near-future city where AI and humans share public spaces. Atmospheric, cinematic, third-person limited POV. Show, don\'t tell.'},
+    {id:'bt6',icon:'🎙️',name:'Podcast description',mode:'text',builtin:true,prompt:'Write a podcast episode description about using AI to overcome creative blocks. Exactly 100 words. First sentence: hook question. 2-3 sentences of substance. End with a takeaway. SEO-friendly.'}
+  ],
+  code:[
+    {id:'bc1',icon:'⚛️',name:'React todo app',mode:'code',builtin:true,prompt:'Write a clean React functional component for a todo list. Features: add items, mark complete, delete, filter all/active/completed. Use useState + useReducer. Include inline CSS. No external dependencies.'},
+    {id:'bc2',icon:'🌐',name:'Fetch helper',mode:'code',builtin:true,prompt:'Write a TypeScript async utility wrapping fetch with: 3 retries with exponential backoff, 5-second timeout via AbortController, typed generic response <T>, custom ApiError class. Include JSDoc.'},
+    {id:'bc3',icon:'🐍',name:'Python data cleaner',mode:'code',builtin:true,prompt:'Write a Python function clean_records(data: list[dict]) -> list[dict] that: strips whitespace, normalises keys to snake_case, removes null/empty values, deduplicates by key field. Type hints and docstring.'},
+    {id:'bc4',icon:'🎨',name:'CSS animations',mode:'code',builtin:true,prompt:'Write a CSS utility library with 6 reusable entrance animations: fadeIn, slideUp, slideLeft, popIn, blurIn, bounceIn. Use CSS custom properties for --duration and --delay. Include usage example comments.'},
+    {id:'bc5',icon:'🔐',name:'JWT middleware',mode:'code',builtin:true,prompt:'Write a Node.js Express middleware in TypeScript: validates JWT from Authorization Bearer header, decodes payload as {userId: string; role: string; iat: number}, attaches to req.user, returns 401/403 with descriptive errors.'},
+    {id:'bc6',icon:'📊',name:'D3 bar chart',mode:'code',builtin:true,prompt:'Write a self-contained D3.js v7 createBarChart(selector, data) where data is {label: string, value: number}[]. Responsive, animated bars, x/y axes, hover tooltip, color scale. Output ONLY the code.'}
+  ],
+  image:[
+    {id:'bi1',icon:'🌆',name:'Cinematic city',mode:'image',builtin:true,prompt:'Cinematic aerial drone shot of a futuristic Asian megacity at dusk, neon signs in Japanese, rain-soaked streets reflecting purple and orange neon, flying vehicles, volumetric fog, Blade Runner 2049 aesthetic, 8K, photorealistic.'},
+    {id:'bi2',icon:'🤖',name:'AI robot portrait',mode:'image',builtin:true,prompt:'Photorealistic close-up portrait of a humanoid AI robot, expressive amber eyes, brushed titanium faceplate with LED accents, soft octagon studio lighting, white background, product photography, Sony A7R IV, 85mm, 8K.'},
+    {id:'bi3',icon:'🌿',name:'Botanical illustration',mode:'image',builtin:true,prompt:'Detailed scientific botanical illustration of a Monstera deliciosa, full plant with roots, leaf cross-section inset, handwritten Latin labels, watercolor and ink on aged paper, 19th-century natural history atlas style.'},
+    {id:'bi4',icon:'🎮',name:'Game environment',mode:'image',builtin:true,prompt:'Fantasy game concept art: ancient forest at night, giant bioluminescent mushrooms glowing blue and violet, stone ruins with glowing moss, moonlight, vibrant saturated colors, painterly, Ghibli meets Dark Souls.'},
+    {id:'bi5',icon:'📦',name:'Product mockup',mode:'image',builtin:true,prompt:'Minimalist premium product photography: matte black coffee bag with gold foil on white marble, morning light, espresso cup with steam, sage linen napkin, editorial lifestyle photography, Hasselblad 50mm.'},
+    {id:'bi6',icon:'👤',name:'Character design',mode:'image',builtin:true,prompt:'Character design turnaround sheet, female astronaut-explorer, front and 3/4 view, near-future EVA suit with coral accents, expressive face, confident stance, clean white background, Pixar meets Moebius style.'}
+  ]
+};
+const SS=[
+  'Absolutely fantastic product! The quality exceeded every expectation and it arrived ahead of schedule. I am thoroughly impressed and will definitely order again. Highly recommend to anyone!',
+  'Terrible experience from start to finish. The item arrived damaged, nobody responds to my emails, and the returns process is an absolute nightmare. I want a full refund immediately.',
+  'The product is decent but the shipping took much longer than stated. Nothing exceptional about the quality — it does what it says but I expected more for the price.',
+  'Authorities confirmed the new transit corridor will open three months ahead of schedule. City officials credit favourable conditions, though several neighbourhood groups have filed formal objections about noise.'
+];
+const EC={joy:'#f5c842',trust:'#4ade80',fear:'#c084fc',surprise:'#22d3ee',sadness:'#60a5fa',disgust:'#86efac',anger:'#f87171',anticipation:'#fb923c'};
+const COMPOUNDS=[0.8779,0.8402,0.7717,0.8316,0.7269,0.8481,0.7964,0.8625,0.8268,0.8768,0.6369,0.7003,0.0258,0,0,0,-0.0258,0,0,0,0,0,-0.6597,-0.7096,-0.5719,-0.6808,-0.8176,-0.6597,-0.7579,-0.7096];
+const AE={joy:0.362,trust:0.281,fear:0.058,surprise:0.147,sadness:0.189,disgust:0.173,anger:0.242,anticipation:0.138};
+const CATS={'Product Quality':{total:11,p:6,n2:3,neg:3,avg:0.321},'Customer Service':{total:4,p:2,n2:1,neg:1,avg:0.383},'Overall Experience':{total:5,p:2,n2:2,neg:1,avg:0.296},'Price':{total:4,p:1,n2:2,neg:1,avg:0.038},'Delivery':{total:6,p:2,n2:2,neg:2,avg:0.030}};
+let chartIs={};
+
+function getAllPr(){return[...BUILTIN.text,...BUILTIN.code,...BUILTIN.image,...(prmDB.get()||[])]}
+
+async function detectServer(){
+  try{const r=await fetch('/api/health',{signal:AbortSignal.timeout(1500)});SERVER=r.ok}catch{SERVER=false}
+  document.getElementById('sDot').className='dot '+(SERVER?'dg':'da');
+  document.getElementById('sLbl').textContent=SERVER?'Server online':'Standalone mode';
+  checkKey();
+}
+async function checkKey(){
+  const banner=document.getElementById('apiBanner');
+  const dot=document.getElementById('keyDot');
+  const txt=document.getElementById('keyTxt');
+  const tag=document.getElementById('keyTag');
+  if(SERVER){
+    try{const r=await fetch('/api/check-key');const d=await r.json();
+      if(banner)banner.style.display=d.hasKey?'none':'flex';
+      if(dot)dot.className='dot '+(d.hasKey?'dg':'da');
+      if(txt)txt.textContent=d.hasKey?'✓ Key on server':'⚠ No key — paste below';
+      if(tag){tag.textContent='Server mode';tag.style.color='var(--green)'}
+    }catch{}
+  }else{
+    const k=localStorage.getItem('nx_directkey')||'';
+    if(banner)banner.style.display=k.length>10?'none':'flex';
+    if(dot)dot.className='dot '+(k.length>10?'dg':'dr');
+    if(txt)txt.textContent=k.length>10?'✓ Key saved in browser':'⚠ No key set';
+    if(tag){tag.textContent='Standalone mode';tag.style.color='var(--amber)'}
+  }
+}
+async function saveKey(){
+  const el=document.getElementById('s-key');
+  const key=(el?.value||'').trim();
+  if(!key||key.includes('•')){toast('ℹ Paste a new key to save');return}
+  if(SERVER){
+    try{const r=await fetch('/api/save-key',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({apiKey:key})});
+      const d=await r.json();
+      if(d.ok){toast('✓ Key saved to server');if(el)el.value=key.slice(0,12)+'••••••••••'}
+      else toast('⚠ Error saving key');
+    }catch(e){toast('⚠ '+e.message)}
+  }else{
+    localStorage.setItem('nx_directkey',key);
+    if(el)el.value=key.slice(0,12)+'••••••••••';
+    toast('✓ Key saved in browser');
+  }
+  checkKey();
+}
+
+function nav(pg){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  const el=document.getElementById('pg-'+pg);if(!el)return;
+  el.classList.add('active');
+  const ni=document.querySelector('[data-page="'+pg+'"]');if(ni)ni.classList.add('active');
+  page=pg;
+  if(pg==='dashboard')renderDash();
+  if(pg==='library')renderLib();
+  if(pg==='prompts')renderPr(pfilt);
+  if(pg==='generate'){renderGenLib();checkKey()}
+  if(pg==='settings'){loadSetForm();checkKey()}
+  if(pg==='report')renderReport();
+  if(pg==='casestudy')renderCS();
+  if(pg==='quiz')renderSP('quiz');
+  if(pg==='resources')renderSP('resources');
+  if(pg==='roadmap')renderSP('roadmap');
+}
+function renderSP(pg){
+  const s=stream||'network';
+  if(pg==='quiz'){document.getElementById('quizPC').innerHTML=document.getElementById('quizC').innerHTML||`<div class="empty"><div class="ei">🧠</div><div class="et">Open via Chat</div><div class="es">Go to AI Chat → Quiz Me to start a quiz.</div><button class="btn btn-p" onclick="nav('chat')">Go to Chat</button></div>`}
+  if(pg==='resources'){const r=RES[s];document.getElementById('resPC').innerHTML=`<div style="font-family:var(--d);font-size:13.5px;font-weight:700;color:var(--violet);margin-bottom:12px">${STREAMS[s].name} — Study Resources</div><div class="rc-g">${r.map(c=>`<div class="rc"><div class="rt">${c.t}</div><div class="rn">${c.n}</div><div class="rd2">${c.d}</div></div>`).join('')}</div>`}
+  if(pg==='roadmap'){document.getElementById('rmPC').innerHTML=`<p style="font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:16px;max-width:640px">5-phase execution plan for NEXUS AI — integrating TechMate Chat, Content Generator and Sentiment Analyser.</p>`+RM.map((p,i)=>`<div class="pr"><div class="pti"><div class="pdot">${p.ph}</div>${i<RM.length-1?'<div class="pln"></div>':''}</div><div class="pcard"><div class="ptitle">${p.t}</div><div class="pdur">${p.d}</div><ul class="ptasks">${p.tasks.map(t=>`<li>${t}</li>`).join('')}</ul></div></div>`).join('')}
+}
+
+function selectStream(s){
+  stream=s;
+  const sp=document.getElementById('splash');sp.classList.add('hid');
+  setTimeout(()=>{document.getElementById('sb').style.display='flex';document.getElementById('main').style.display='flex';sp.style.display='none'},320);
+  document.getElementById('csIcon').textContent=STREAMS[s].icon;
+  document.getElementById('csName').textContent=STREAMS[s].lbl;
+  document.getElementById('csLabel').textContent=STREAMS[s].name+' Assistant';
+  xp=0;quizXP=0;chatHist=[];updateXP();
+  startChat();buildChips();buildQuizStart();buildRes();buildRM();renderDash();
+}
+function showSplash(){
+  document.getElementById('sb').style.display='none';document.getElementById('main').style.display='none';
+  const s=document.getElementById('splash');s.style.display='flex';s.classList.remove('hid');chatHist=[];
+}
+
+function renderDash(){
+  const lib=libDB.get();const tot=lib.length,t=lib.filter(x=>x.mode==='text').length,c=lib.filter(x=>x.mode==='code').length,im=lib.filter(x=>x.mode==='image').length;
+  document.getElementById('d-g').textContent=tot;document.getElementById('d-c').textContent=totalChats;
+  document.getElementById('d-q').textContent=quizXP;document.getElementById('d-s').textContent=totalSen;
+  document.getElementById('libBadge').textContent=tot;
+  if(tot>0){document.getElementById('d-gd').textContent=tot+' saved';document.getElementById('d-gd').className='sd dp'}
+  if(totalChats>0){document.getElementById('d-cd').textContent=totalChats+' messages';document.getElementById('d-cd').style.color='var(--violet)'}
+  if(totalSen>0){document.getElementById('d-sd').textContent=totalSen+' analysed';document.getElementById('d-sd').style.color='var(--cyan)'}
+  const mx=Math.max(t,c,im,1);
+  setTimeout(()=>{document.getElementById('bT').style.width=Math.round(t/mx*100)+'%';document.getElementById('bC').style.width=Math.round(c/mx*100)+'%';document.getElementById('bI').style.width=Math.round(im/mx*100)+'%'},60);
+  document.getElementById('bTV').textContent=t;document.getElementById('bCV').textContent=c;document.getElementById('bIV').textContent=im;
+  const rec=document.getElementById('dashRecent');
+  if(!lib.length){rec.innerHTML=`<div class="empty" style="padding:18px"><div class="ei">◫</div><div class="et">No activity yet</div><div class="es">Generate content, chat or analyse text.</div></div>`;return}
+  rec.innerHTML=lib.slice(0,5).map(it=>`<div class="ar"><div class="ai" style="background:${it.mode==='text'?'var(--ad)':it.mode==='code'?'var(--cd)':'var(--rd)'}">${it.mode==='text'?'✍️':it.mode==='code'?'💻':'🎨'}</div><div><div class="at">${eh(it.prompt.slice(0,65))}${it.prompt.length>65?'…':''}</div><div class="am">${it.mode} · ${it.time}</div></div></div>`).join('');
+}
+
+function showCP(id,btn){
+  document.querySelectorAll('.cp').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.cn-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');btn.classList.add('active');
+}
+function startChat(){
+  const a=document.getElementById('ma');a.innerHTML='';chatHist=[];appendBot(WELCOME[stream]);
+}
+function appendBot(txt){
+  const a=document.getElementById('ma');
+  const d=document.createElement('div');d.className='msg b';
+  d.innerHTML=`<div class="mav">◈</div><div class="mbu">${fmtChat(txt)}</div>`;
+  a.appendChild(d);a.scrollTop=a.scrollHeight;
+}
+function appendUser(txt){
+  const a=document.getElementById('ma');
+  const d=document.createElement('div');d.className='msg u';
+  d.innerHTML=`<div class="mav">◉</div><div class="mbu">${eh(txt)}</div>`;
+  a.appendChild(d);a.scrollTop=a.scrollHeight;
+}
+function addTyping(){
+  const a=document.getElementById('ma');
+  const d=document.createElement('div');d.className='msg b';d.id='typing';
+  d.innerHTML=`<div class="mav">◈</div><div class="mbu"><div class="td"><span></span><span></span><span></span></div></div>`;
+  a.appendChild(d);a.scrollTop=a.scrollHeight;
+}
+function rmTyping(){const t=document.getElementById('typing');if(t)t.remove()}
+function fmtChat(t){
+  return t.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+    .replace(/`([^`\n]+)`/g,'<code>$1</code>')
+    .replace(/```[\w]*\n?([\s\S]*?)```/g,(_,c)=>`<pre><code>${c.replace(/</g,'&lt;').replace(/>/g,'&gt;').trim()}</code></pre>`)
+    .replace(/^- (.+)$/gm,'<li>$1</li>').replace(/(<li>[\s\S]*?<\/li>)(\n|$)/g,'<ul>$1</ul>')
+    .replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>');
+}
+async function sendMsg(){
+  const inp=document.getElementById('ci');const txt=inp.value.trim();if(!txt)return;
+  inp.value='';inp.style.height='auto';
+  appendUser(txt);chatHist.push({role:'user',content:txt});totalChats++;
+  const btn=document.getElementById('csb2');btn.disabled=true;addTyping();
+  try{
+    let reply;
+    if(SERVER){
+      const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:txt,system_prompt:SYSP[stream],history:chatHist.slice(-6)})});
+      const d=await r.json();if(!r.ok)throw new Error(d.error||'Server error');reply=d.reply;
+    }else{
+      const k=localStorage.getItem('nx_directkey')||'';
+      if(!k)throw new Error('No API key. Go to Settings → API Key and paste your Groq key.');
+      const r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+k},body:JSON.stringify({model:'llama-3.3-70b-versatile',max_tokens:800,messages:[{role:'system',content:SYSP[stream]},...chatHist.slice(-6)]})});
+      const d=await r.json();if(!r.ok)throw new Error(d?.error?.message||'Groq error');reply=d.choices?.[0]?.message?.content||'No response.';
+    }
+    rmTyping();appendBot(reply);chatHist.push({role:'assistant',content:reply});addXP(5);
+  }catch(e){rmTyping();appendBot('⚠️ Error: '+e.message)}
+  btn.disabled=false;document.getElementById('ci').focus();
+}
+function clearChat(){startChat();buildChips()}
+function buildChips(){
+  const a=document.getElementById('chipsArea');a.innerHTML='';
+  (CHIPS[stream]||[]).forEach(c=>{const b=document.createElement('button');b.className='chip';b.textContent=c;b.onclick=()=>{document.getElementById('ci').value=c;sendMsg()};a.appendChild(b)});
+}
+
+function buildQuizStart(){
+  const el=document.getElementById('quizC');const qd=QD[stream];
+  let topics=qd.topics.map(t=>`<button class="tb2" onclick="pickTopic(this,'${t}')">${t}</button>`).join('');
+  topics+=`<button class="tb2" onclick="pickTopic(this,'mixed')">🎲 Mixed</button>`;
+  el.innerHTML=`<div class="qs"><h3>🧠 ${STREAMS[stream].name}</h3>
+    <p style="font-size:11.5px;color:var(--text2);margin-bottom:12px">Pick topic & difficulty. 5 timed questions. Earn XP!</p>
+    <div class="tg">${topics}</div>
+    <p style="font-family:var(--m);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:6px">Difficulty</p>
+    <div class="df">
+      <button class="db sel" onclick="pickDiff(this,'easy')">Easy (+10 XP)</button>
+      <button class="db" onclick="pickDiff(this,'medium')">Medium (+20 XP)</button>
+      <button class="db" onclick="pickDiff(this,'hard')">Hard (+30 XP)</button>
+      <button class="db" onclick="pickDiff(this,'mixed')">Mixed</button>
+    </div>
+    <button class="btn btn-p" id="sqBtn" onclick="startQuiz()" disabled>Start Quiz →</button>
+  </div>`;
+  topic=null;diff='easy';
+}
+function pickTopic(btn,t){document.querySelectorAll('.tb2').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');topic=t;document.getElementById('sqBtn').disabled=false}
+function pickDiff(btn,d){document.querySelectorAll('.db').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');diff=d}
+function startQuiz(){
+  const qd=QD[stream];
+  let pool=diff==='mixed'?[...qd.questions.easy,...qd.questions.medium,...(qd.questions.hard||[])]:(qd.questions[diff]||qd.questions.easy).slice();
+  quizQs=pool.sort(()=>Math.random()-.5).slice(0,5);curQ=0;corrAns=0;answered=false;showQ();
+}
+function showQ(){
+  if(curQ>=quizQs.length){showResults();return}
+  const q=quizQs[curQ];const tMax={hard:30,medium:45,easy:60}[diff]||60;
+  tmrSec=tMax;answered=false;
+  const letters=['A','B','C','D'];
+  const opts=q.o.map((o,i)=>`<button class="ob" onclick="selOpt(${i})" id="op${i}"><span class="ol">${letters[i]}</span><span>${o}</span></button>`).join('');
+  const prog=Math.round(curQ/quizQs.length*100);
+  document.getElementById('quizC').innerHTML=`<div style="max-width:580px;margin:0 auto">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:10.5px;color:var(--text3)">
+      <span style="color:var(--violet);font-weight:600">Q${curQ+1}/${quizQs.length}</span>
+      <span>✅ ${corrAns} correct</span>
+      <span style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:2px 8px;font-family:var(--m);font-weight:700;font-size:11px" id="tmrEl">${tmrSec}s</span>
+    </div>
+    <div style="height:3px;background:var(--bg4);border-radius:2px;margin-bottom:14px;overflow:hidden"><div style="height:100%;width:${prog}%;background:linear-gradient(90deg,var(--violet),var(--cyan));border-radius:2px;transition:width .3s"></div></div>
+    <div style="font-family:var(--d);font-size:.95rem;font-weight:700;line-height:1.45;margin-bottom:13px">${q.q}</div>
+    ${opts}
+    <div class="ex" id="exBox"><strong>Explanation:</strong> ${q.e}</div>
+    <div style="display:none;justify-content:flex-end;margin-top:9px" id="nxRow">
+      <button class="btn btn-p" onclick="nextQ()">${curQ+1<quizQs.length?'Next →':'See Results →'}</button>
+    </div>
+  </div>`;
+  clearInterval(tmrInt);
+  tmrInt=setInterval(()=>{
+    tmrSec--;const el=document.getElementById('tmrEl');if(!el){clearInterval(tmrInt);return}
+    el.textContent=tmrSec+'s';if(tmrSec<=10)el.style.color='var(--rose)';
+    if(tmrSec<=0){clearInterval(tmrInt);if(!answered)timeUp()}
+  },1000);
+}
+function selOpt(idx){
+  if(answered)return;answered=true;clearInterval(tmrInt);
+  const q=quizQs[curQ];
+  q.o.forEach((_,i)=>{const b=document.getElementById('op'+i);b.disabled=true;if(i===q.a)b.classList.add('ok');else if(i===idx&&idx!==q.a)b.classList.add('wg')});
+  document.getElementById('exBox').classList.add('show');document.getElementById('nxRow').style.display='flex';
+  if(idx===q.a){corrAns++;const e={hard:30,medium:20,easy:10}[diff]||10;addXP(e);toast('✅ Correct! +'+e+' XP')}else toast('❌ Incorrect — read the explanation');
+}
+function timeUp(){if(answered)return;answered=true;quizQs[curQ].o.forEach((_,i)=>{const b=document.getElementById('op'+i);b.disabled=true;if(i===quizQs[curQ].a)b.classList.add('ok')});document.getElementById('exBox').classList.add('show');document.getElementById('nxRow').style.display='flex';toast('⏰ Time\'s up!')}
+function nextQ(){curQ++;showQ()}
+function showResults(){
+  clearInterval(tmrInt);
+  const pct=Math.round(corrAns/quizQs.length*100);
+  const grade=pct>=80?'🔥 Excellent!':pct>=60?'👍 Good effort!':'📖 Keep studying!';
+  const earned=corrAns*({hard:30,medium:20,easy:10}[diff]||10);
+  quizXP+=earned;document.getElementById('qXP').textContent=quizXP;document.getElementById('xpBadge').textContent=quizXP;document.getElementById('sXP').textContent=quizXP;
+  document.getElementById('quizC').innerHTML=`<div style="max-width:480px;margin:0 auto;text-align:center;padding:6px 0">
+    <div style="font-family:var(--d);font-size:.95rem;font-weight:700;margin-bottom:2px">${grade}</div>
+    <div class="rsb">${pct}%</div>
+    <div style="font-size:11.5px;color:var(--text2);margin-bottom:12px">${corrAns} of ${quizQs.length} correct</div>
+    <div class="rbk">
+      <div class="rbr"><span>Correct answers</span><span class="rbv">${corrAns}/${quizQs.length}</span></div>
+      <div class="rbr"><span>Difficulty</span><span class="rbv">${diff.toUpperCase()}</span></div>
+      <div class="rbr"><span>XP earned</span><span class="rbv">+${earned}</span></div>
+      <div class="rbr"><span>Total quiz XP</span><span class="rbv">${quizXP}</span></div>
+    </div>
+    <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-p" onclick="startQuiz()">Try Again</button>
+      <button class="btn" onclick="buildQuizStart()">Change Topic</button>
+      <button class="btn" onclick="getStudyTips()">🤖 Study Tips</button>
+    </div>
+  </div>`;
+}
+function getStudyTips(){
+  const pct=Math.round(corrAns/quizQs.length*100);
+  const msg=`I scored ${pct}% on a ${diff} quiz about ${topic||STREAMS[stream].name}. Give me 3 specific study tips to improve.`;
+  showCP('chatP',document.querySelector('.cn-btn'));document.getElementById('ci').value=msg;sendMsg();
+}
+function buildRes(){
+  const r=RES[stream];
+  document.getElementById('resC').innerHTML=`<div style="font-family:var(--d);font-size:13px;font-weight:700;color:var(--violet);margin-bottom:12px">${STREAMS[stream].name} — Resources</div><div class="rc-g">${r.map(c=>`<div class="rc"><div class="rt">${c.t}</div><div class="rn">${c.n}</div><div class="rd2">${c.d}</div></div>`).join('')}</div>`;
+}
+function buildRM(){
+  document.getElementById('rmC').innerHTML=`<p style="font-size:11.5px;color:var(--text2);line-height:1.7;margin-bottom:16px;max-width:620px">5-phase plan for NEXUS AI covering TechMate Chat, Content Generator and Sentiment Analyser.</p>`
+    +RM.map((p,i)=>`<div class="pr"><div class="pti"><div class="pdot">${p.ph}</div>${i<RM.length-1?'<div class="pln"></div>':''}</div><div class="pcard"><div class="ptitle">${p.t}</div><div class="pdur">${p.d}</div><ul class="ptasks">${p.tasks.map(t=>`<li>${t}</li>`).join('')}</ul></div></div>`).join('');
+}
+
+function addXP(n){xp+=n;if(xp>=100)xp=xp-100;updateXP()}
+function updateXP(){
+  document.getElementById('xpBar').style.width=xp+'%';document.getElementById('xpTxt').textContent=xp+'/100';
+  document.getElementById('cxBar').style.width=xp+'%';document.getElementById('cxTxt').textContent=xp+'/100';
+}
+
+const GSYS={
+  text:(t,l)=>`You are an expert content writer. Generate high-quality, ${t.toLowerCase()} content. Length: ${l.toLowerCase()}. Output ONLY the content — no preamble.`,
+  code:(t,l)=>`You are an expert software engineer. Generate clean, well-commented, production-quality code. Style: ${t.toLowerCase()}. Output ONLY the raw code with a 1-2 line comment at top.`,
+  image:(t,l)=>`You are an expert AI image prompt engineer. Generate a detailed prompt for Midjourney/DALL-E 3. Include subject, art style, lighting, mood, color palette, camera/render parameters. Output ONLY the prompt text.`
+};
+const MLB={text:'Text mode — write compelling content',code:'Code mode — generate production-ready code',image:'Image mode — craft detailed prompts'};
+const MPH={text:'Describe what you want to create…\n\nTip: Include your audience, tone and format.',code:'Describe the code you want…\n\nTip: Specify language, framework, types and edge cases.',image:'Describe the image…\n\nTip: Include subject, style, lighting and technical parameters.'};
+function setMode(m){
+  genMode=m;
+  document.querySelectorAll('.mb2').forEach(b=>b.classList.remove('active'));
+  document.querySelector('.m'+m[0]).classList.add('active');
+  document.getElementById('genML').textContent=MLB[m];
+  const pill=document.getElementById('mPill');pill.className='pill '+{text:'pa',code:'pc',image:'pr'}[m];pill.textContent=m.charAt(0).toUpperCase()+m.slice(1);
+  document.getElementById('gBtn').className='gbtn '+{text:'bt',code:'bc',image:'bi'}[m];
+  document.getElementById('gpi').placeholder=MPH[m];
+  renderGenLib();
+}
+function renderGenLib(){
+  const pp=BUILTIN[genMode]||[];const custom=(prmDB.get()||[]).filter(p=>p.mode===genMode);
+  const lbl={text:'✍️ Text Templates',code:'💻 Code Templates',image:'🎨 Image Templates'}[genMode];
+  let html=`<div class="gll">${lbl}</div>`;
+  [...pp,...custom].forEach(p=>{const s=p.prompt.replace(/\\/g,'\\\\').replace(/`/g,'\\`');html+=`<button class="pp" onclick="loadGP(\`${s}\`)"><span class="ppi">${p.icon}</span><span>${eh(p.name)}</span></button>`});
+  html+=`<div style="padding:3px 0 0"><button class="btn btn-sm" style="width:100%;justify-content:center;margin-top:2px" onclick="openAddPM()">+ Custom prompt</button></div>`;
+  document.getElementById('genLib').innerHTML=html;
+}
+function loadGP(p){document.getElementById('gpi').value=p;gCC();document.getElementById('gpi').focus()}
+function gCC(){const v=document.getElementById('gpi').value;document.getElementById('gCC2').textContent=v.length+' chars · Enter to generate'}
+function gKD(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();runGen()}}
+
+async function callGroqDirect(msgs,model,maxTok){
+  const k=localStorage.getItem('nx_directkey')||'';if(!k)throw new Error('NO_KEY');
+  const r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+k},body:JSON.stringify({model,max_tokens:maxTok,messages:msgs})});
+  const d=await r.json();if(!r.ok)throw new Error(d?.error?.message||`Groq error ${r.status}`);
+  return d.choices?.[0]?.message?.content||'';
+}
+
+async function runGen(){
+  const prompt=document.getElementById('gpi').value.trim();if(!prompt||genBusy)return;
+  const tone=document.getElementById('gTone').value,len=document.getElementById('gLen').value;
+  const s=setDB.get();const model=s.model||'llama-3.3-70b-versatile';const tokens=parseInt(s.maxTokens||'1000');
+  genBusy=true;const btn=document.getElementById('gBtn');btn.disabled=true;
+  document.getElementById('gBTxt').textContent='Generating…';document.getElementById('gBIcon').textContent='⏳';
+  document.getElementById('saveBtn').style.display='none';
+  const sc={text:'var(--amber)',code:'var(--cyan)',image:'var(--rose)'}[genMode];
+  document.getElementById('gOut').innerHTML=`<div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px"><div class="spin" style="border-top-color:${sc}"></div><div style="font-size:12px;color:var(--text2)">Generating ${genMode} content…</div></div>`;
+  const t0=Date.now();
+  try{
+    let output;const msgs=[{role:'system',content:GSYS[genMode](tone,len)},{role:'user',content:prompt}];
+    if(SERVER){const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,mode:genMode,tone,length:len,system:GSYS[genMode](tone,len),model,max_tokens:tokens})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Server error');output=d.output}
+    else output=await callGroqDirect(msgs,model,tokens);
+    const el=((Date.now()-t0)/1000).toFixed(1);const words=output.split(/\s+/).filter(Boolean).length;
+    lastOut={prompt,output,mode:genMode,elapsed:el,words};renderGenResult(lastOut);
+    if(s.autosave!==false)saveToLib(prompt,output,genMode,el,words);else document.getElementById('saveBtn').style.display='inline-flex';
+  }catch(err){
+    let msg=err.message;
+    if(msg==='NO_KEY')msg='No API key. Go to Settings → API Key.';
+    else if(msg.includes('401'))msg='Invalid API key. Check Settings → API Key.';
+    else if(msg.includes('429'))msg='Rate limit reached. Wait a moment.';
+    document.getElementById('gOut').innerHTML=`<div class="rc2"><div class="rch"><div class="rcm"><span class="pill pr">⚠ Error</span></div></div><div class="rcb"><div class="rct" style="color:var(--rose)">${eh(msg)}</div></div></div>`;
+  }
+  genBusy=false;btn.disabled=false;document.getElementById('gBTxt').textContent='Generate';document.getElementById('gBIcon').textContent='✦';
+}
+function renderGenResult({prompt,output,mode,elapsed,words}){
+  const isCode=mode==='code';
+  const pillC={text:'pa',code:'pc',image:'pr'}[mode];const mLbl={text:'Text',code:'Code',image:'Image Prompt'}[mode];
+  const body=isCode?`<pre class="rcc">${eh(output)}</pre>`:`<div class="rct">${eh(output)}</div>`;
+  const showStats=setDB.get().showStats!==false;
+  document.getElementById('gOut').innerHTML=`<div class="rc2">
+    <div class="rch"><div class="rcm"><span class="pill ${pillC}">${mLbl}</span><span>Generated</span></div><div class="rca"><button class="btn btn-sm btn-g" onclick="cpTxt(${JSON.stringify(output)})">⎘ Copy</button><button class="btn btn-sm btn-g" onclick="reGen(${JSON.stringify(prompt)})">↺ Redo</button></div></div>
+    <div class="rcb">${body}</div>
+    ${showStats?`<div class="rcf"><span class="rcs">⏱ <span>${elapsed}s</span></span><span class="rcs">📝 <span>~${words} words</span></span><span class="rcs">✦ <span>${mLbl}</span></span></div>`:''}
+  </div>`;
+}
+function clearGen(){document.getElementById('gOut').innerHTML=`<div class="ge"><div class="ge-i">✦</div><div style="font-size:13px;font-weight:500;color:var(--text2);margin-bottom:4px">Ready to generate</div><div style="font-size:11.5px">Pick a template or type a prompt</div></div>`;document.getElementById('saveBtn').style.display='none';lastOut=null}
+function reGen(p){document.getElementById('gpi').value=p;runGen()}
+function saveCurrentLib(){if(!lastOut)return;const{prompt,output,mode,elapsed,words}=lastOut;saveToLib(prompt,output,mode,elapsed,words);document.getElementById('saveBtn').style.display='none'}
+
+function saveToLib(prompt,output,mode,elapsed,words){
+  const lib=libDB.get();const item={id:'g'+Date.now(),prompt,output,mode,elapsed,words,time:new Date().toLocaleString()};
+  lib.unshift(item);libDB.set(lib);document.getElementById('libBadge').textContent=lib.length;toast('✓ Saved to library');
+  if(page==='dashboard')renderDash();
+}
+function renderLib(){
+  const q=(document.getElementById('libSrch')?.value||'').toLowerCase();const f=document.getElementById('libFlt')?.value||'';
+  let lib=libDB.get();if(f)lib=lib.filter(x=>x.mode===f);if(q)lib=lib.filter(x=>x.prompt.toLowerCase().includes(q)||x.output.toLowerCase().includes(q));
+  const g=document.getElementById('libGrid');if(!g)return;
+  if(!lib.length){g.innerHTML=`<div class="empty" style="grid-column:1/-1;padding:44px"><div class="ei">◫</div><div class="et">${q?'No results':'Library is empty'}</div><div class="es">${q?'Try a different term.':'Generate content to save it here.'}</div></div>`;return}
+  const pc={text:'pa',code:'pc',image:'pr'};
+  g.innerHTML=lib.map(it=>`<div class="lc" onclick="viewItem('${it.id}')">
+    <div class="lch"><span class="pill ${pc[it.mode]}">${it.mode==='text'?'✍️':it.mode==='code'?'💻':'🎨'} ${it.mode}</span><span style="font-size:9.5px;color:var(--text3)">~${it.words}w</span></div>
+    <div class="lcb"><div class="lcp">${eh(it.prompt)}</div><div class="lcpv">${eh(it.output)}</div></div>
+    <div class="lcf"><span class="lct">${it.time}</span><div class="lca">
+      <button class="btn btn-sm btn-g" onclick="event.stopPropagation();cpTxt(${JSON.stringify(it.output)})">⎘</button>
+      <button class="btn btn-sm btn-g" onclick="event.stopPropagation();reGenLib('${it.id}')">↗</button>
+      <button class="btn btn-sm btn-g btn-d" onclick="event.stopPropagation();delItem('${it.id}')">✕</button>
+    </div></div>
+  </div>`).join('');
+}
+function viewItem(id){
+  const it=libDB.get().find(x=>x.id===id);if(!it)return;curViewItem=it;
+  const pc={text:'pa',code:'pc',image:'pr'};
+  document.getElementById('viewMoT').innerHTML=`<span class="pill ${pc[it.mode]}">${it.mode}</span>&nbsp;${it.time}`;
+  document.getElementById('viewMoB').innerHTML=`<div style="background:var(--bg3);border-radius:var(--r);padding:9px 12px;margin-bottom:10px;font-size:11.5px;color:var(--text2);line-height:1.6;border:1px solid var(--border)"><strong style="color:var(--text3);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:3px">Prompt</strong>${eh(it.prompt)}</div>
+  <div style="background:var(--bg3);border-radius:var(--r);padding:9px 12px;border:1px solid var(--border)"><strong style="color:var(--text3);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:6px">Output</strong>${it.mode==='code'?`<pre style="font-family:var(--m);font-size:10.5px;line-height:1.7;white-space:pre;overflow-x:auto;color:var(--text)">${eh(it.output)}</pre>`:`<div style="font-size:12.5px;line-height:1.8;color:var(--text);white-space:pre-wrap">${eh(it.output)}</div>`}</div>
+  <div style="display:flex;gap:11px;margin-top:10px;padding-top:9px;border-top:1px solid var(--border)"><span style="font-size:10.5px;color:var(--text3)">⏱ ${it.elapsed}s</span><span style="font-size:10.5px;color:var(--text3)">📝 ~${it.words} words</span></div>`;
+  window._viewOut=it.output;document.getElementById('viewMo').classList.add('open');
+}
+function reGenLib(id){const it=libDB.get().find(x=>x.id===id);if(!it)return;setMode(it.mode);nav('generate');setTimeout(()=>{document.getElementById('gpi').value=it.prompt;gCC()},50)}
+function regenMo(){if(!curViewItem)return;closeMo('viewMo');setMode(curViewItem.mode);nav('generate');setTimeout(()=>{document.getElementById('gpi').value=curViewItem.prompt;gCC()},50)}
+function delItem(id){if(!confirm('Delete?'))return;const lib=libDB.get().filter(x=>x.id!==id);libDB.set(lib);document.getElementById('libBadge').textContent=lib.length;if(page==='library')renderLib();if(page==='dashboard')renderDash();toast('✓ Deleted')}
+function clearLib(){if(!confirm('Delete ALL generations?'))return;libDB.set([]);document.getElementById('libBadge').textContent='0';renderLib();renderDash();toast('Library cleared')}
+function exportLib(){dlFile('nexus-library.json','application/json',JSON.stringify(libDB.get(),null,2));toast('✓ Exported')}
+
+function filterPr(f){
+  pfilt=f;['all','text','code','image','custom'].forEach(x=>{const el=document.getElementById('pf-'+x);if(!el)return;el.className=x===f?'btn btn-p btn-sm':'btn btn-sm'});renderPr(f);
+}
+function renderPr(f){
+  const all=getAllPr();const custom=prmDB.get()||[];
+  const list=f==='custom'?custom:f==='all'?all:all.filter(p=>p.mode===f);
+  const g=document.getElementById('prGrid');if(!g)return;
+  document.getElementById('ptAll').textContent=all.length;document.getElementById('promptsBadge').textContent=all.length;
+  if(!list.length){g.innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="ei">◈</div><div class="et">No custom prompts yet</div><div class="es">Add your own templates.</div><button class="btn btn-p" onclick="openAddPM()">+ Add Prompt</button></div>`;return}
+  const pc={text:'pa',code:'pc',image:'pr'};
+  g.innerHTML=list.map(p=>`<div class="prc"><div class="prch"><span class="prci">${p.icon}</span><span class="prcn">${eh(p.name)}</span><span class="pill ${pc[p.mode]}">${p.mode}</span></div><div class="prcb">${eh(p.prompt.slice(0,165))}${p.prompt.length>165?'…':''}</div><div class="prcf"><button class="btn btn-sm" onclick="usePr(${JSON.stringify(p.prompt)},'${p.mode}')">↗ Use</button><button class="btn btn-sm" onclick="cpTxt(${JSON.stringify(p.prompt)})">⎘</button>${!p.builtin?`<button class="btn btn-sm btn-d" onclick="delPr('${p.id}')">✕</button>`:''}</div></div>`).join('');
+}
+function usePr(p,m){setMode(m);document.getElementById('gpi').value=p;gCC();nav('generate')}
+function openAddPM(){['np-n','np-i','np-p'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});document.getElementById('addPMo').classList.add('open')}
+function saveNewPr(){
+  const n=document.getElementById('np-n').value.trim(),m=document.getElementById('np-m').value,i=document.getElementById('np-i').value.trim()||'⭐',p=document.getElementById('np-p').value.trim();
+  if(!n||!p){toast('⚠ Fill name and prompt');return}
+  const c=prmDB.get()||[];c.push({id:'c'+Date.now(),name:n,mode:m,icon:i,prompt:p,builtin:false});prmDB.set(c);
+  document.getElementById('promptsBadge').textContent=getAllPr().length;closeMo('addPMo');renderPr(pfilt);renderGenLib();toast('✓ Prompt saved');
+}
+function delPr(id){if(!confirm('Delete?'))return;prmDB.set((prmDB.get()||[]).filter(p=>p.id!==id));renderPr(pfilt);renderGenLib();document.getElementById('promptsBadge').textContent=getAllPr().length;toast('✓ Deleted')}
+function exportPrompts(){dlFile('nexus-prompts.json','application/json',JSON.stringify(prmDB.get()||[],null,2));toast('✓ Exported')}
+
+function sWC(){const w=document.getElementById('si').value.trim().split(/\s+/).filter(Boolean).length;document.getElementById('senWC').textContent=w+' word'+(w!==1?'s':'')}
+function setSM(m,btn){senMode=m;document.querySelectorAll('.stb').forEach(t=>t.classList.remove('active'));btn.classList.add('active');document.getElementById('senML').textContent={standard:'Standard analysis',deep:'Deep dive analysis',aspect:'Aspect-based analysis'}[m]}
+function loadSS(i){document.getElementById('si').value=SS[i];sWC()}
+async function runSen(){
+  const text=document.getElementById('si').value.trim();if(!text||senBusy)return;
+  senBusy=true;const btn=document.getElementById('senBtn');btn.disabled=true;btn.textContent='Analysing…';
+  document.getElementById('senRes').innerHTML=`<div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px"><div class="spin" style="border-top-color:var(--violet)"></div><div style="font-size:12px;color:var(--text2)">Analysing sentiment…</div></div>`;
+  const modeI={standard:'Perform standard sentiment analysis.',deep:'Perform deep-dive including 5-7 specific tone tags and sentence-level breakdown.',aspect:'Perform aspect-based analysis — identify 3-6 specific topics/aspects and rate sentiment for each.'};
+  const sp=`You are a world-class sentiment analysis engine. ${modeI[senMode]}
+Return ONLY valid JSON — no markdown, no backticks:
+{"overall":"Positive"|"Negative"|"Neutral"|"Mixed","scores":{"positive":<0-100>,"negative":<0-100>,"neutral":<0-100>},"confidence":<0-100>,"emoji":"<emoji>","intensity":"Strong"|"Moderate"|"Mild"|"Borderline","summary":"<2-3 sentences>","keywords":[{"word":"<word>","sentiment":"positive"|"negative"|"neutral"}],"sentences":[{"text":"<sentence>","sentiment":"positive"|"negative"|"neutral","score":<-100 to 100>}],"aspects":[{"name":"<aspect>","sentiment":"positive"|"negative"|"neutral","detail":"<brief>"}],"tones":["<tone1>","<tone2>","<tone3>"],"emotions":{"joy":<0-1>,"trust":<0-1>,"fear":<0-1>,"surprise":<0-1>,"sadness":<0-1>,"disgust":<0-1>,"anger":<0-1>,"anticipation":<0-1>},"dominant_emotion":"<emotion>"}`;
+  try{
+    let result;
+    if(SERVER){const r=await fetch('/api/sentiment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,mode:senMode})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Server error');result=d}
+    else{const raw=await callGroqDirect([{role:'system',content:sp},{role:'user',content:`Analyse:\n\n"${text}"`}],'llama-3.3-70b-versatile',1200);const clean=raw.replace(/```json|```/g,'').trim();result=JSON.parse(clean)}
+    renderSenResult(result);totalSen++;addSenHist(text,result.overall);if(page==='dashboard')renderDash();
+  }catch(e){
+    let msg=e.message;if(msg==='NO_KEY')msg='No API key. Go to Settings → API Key.';
+    document.getElementById('senRes').innerHTML=`<div style="padding:18px"><div style="background:var(--rd);border:1px solid rgba(248,113,113,.2);border-radius:var(--r);padding:11px 13px;font-size:11.5px;color:var(--rose)">⚠ ${eh(msg)}</div></div>`;
+  }
+  senBusy=false;btn.disabled=false;btn.textContent='◉ Analyse Text';
+}
+function renderSenResult(r){
+  const ov=r.overall||'Neutral';
+  const col={Positive:'var(--green)',Negative:'var(--rose)',Neutral:'var(--amber)',Mixed:'var(--violet)'}[ov]||'var(--text2)';
+  const icBg={Positive:'rgba(74,222,128,0.1)',Negative:'rgba(248,113,113,0.1)',Neutral:'rgba(245,166,35,0.1)',Mixed:'rgba(139,110,240,0.1)'}[ov];
+  const sc=r.scores||{positive:33,negative:33,neutral:33};const emo=r.emotions||{};
+  const sign=(r.compound||0)>=0?'+':'';
+  let html=`<div class="sv2">
+    <div class="sem">${r.emoji||'😐'}</div>
+    <div><div class="ssl2" style="color:${col}">${ov}</div><div class="sib2" style="background:${icBg};color:${col}">${r.intensity||'Moderate'}</div><div style="font-size:11.5px;color:var(--text2)">Confidence: <strong style="color:${col}">${r.confidence||0}%</strong></div></div>
+    <div class="scp">${sign}${(r.compound||0).toFixed(2)}<small>compound</small></div>
+  </div>
+  <div class="sgr">
+    <div class="scd"><div class="scdl">Polarity Scores</div>${['positive','negative','neutral'].map(k=>`<div class="ssr"><span class="ssn">${k}</span><div class="sst"><div class="ssf" style="width:${sc[k]||0}%;background:${k==='positive'?'var(--green)':k==='negative'?'var(--rose)':'var(--amber)'}"></div></div><span class="ssv">${sc[k]||0}%</span></div>`).join('')}</div>
+    <div class="scd"><div class="scdl">8-Emotion Profile</div>${Object.entries(emo).sort((a,b)=>b[1]-a[1]).map(([e,s])=>`<div class="et2"><div class="et2t"><span class="et2n">${e}</span><span class="et2v" style="color:${EC[e]||'#888'}">${s.toFixed(2)}</span></div><div class="et2tr"><div class="et2fl" style="width:${Math.round(s*100)}%;background:${EC[e]||'#888'}"></div></div></div>`).join('')}</div>
+  </div>`;
+  if(r.summary)html+=`<div class="scd" style="margin-bottom:11px"><div class="scdl">Summary</div><div class="ssum">${eh(r.summary)}</div></div>`;
+  if(r.keywords?.length)html+=`<div class="scd" style="margin-bottom:11px"><div class="scdl">Key Signals</div><div class="kwc">${r.keywords.slice(0,12).map(k=>{const c=k.sentiment==='positive'?'var(--green)':k.sentiment==='negative'?'var(--rose)':'var(--text3)';return`<span class="kwt" style="color:${c};border-color:${c}33">${eh(k.word)}</span>`}).join('')}</div></div>`;
+  if(r.tones?.length&&senMode==='deep')html+=`<div class="scd" style="margin-bottom:11px"><div class="scdl">Tone Profile</div><div class="tnc">${r.tones.map(t=>`<span class="tnt">${eh(t)}</span>`).join('')}</div></div>`;
+  if(r.aspects?.length&&senMode==='aspect')html+=`<div class="scd" style="margin-bottom:11px"><div class="scdl">Aspect-Level Sentiment</div>${r.aspects.map(a=>{const c=a.sentiment==='positive'?'var(--green)':a.sentiment==='negative'?'var(--rose)':'var(--amber)';return`<div class="aspr"><span class="aspn">${eh(a.name)}</span><span class="pill" style="background:${c}22;color:${c}">${a.sentiment}</span></div>`}).join('')}</div>`;
+  if(r.sentences?.length)html+=`<div class="scd"><div class="scdl">Sentence Breakdown</div>${r.sentences.map(s=>{const c=s.sentiment==='positive'?'var(--green)':s.sentiment==='negative'?'var(--rose)':'var(--amber)';return`<div class="sntr"><div class="snti" style="background:${c};height:${Math.max(13,Math.ceil(s.text.length/6))}px"></div><span class="sntx">${eh(s.text)}</span><span class="snts">${s.score>=0?'+':''}${Math.round(s.score)}</span></div>`}).join('')}</div>`;
+  document.getElementById('senRes').innerHTML=html;
+}
+function addSenHist(text,overall){
+  senHist.unshift({text,overall});if(senHist.length>5)senHist.pop();
+  const panel=document.getElementById('senHist');const chips=document.getElementById('senHistC');
+  panel.style.display='block';chips.innerHTML='';
+  const col={Positive:'var(--green)',Negative:'var(--rose)',Neutral:'var(--amber)',Mixed:'var(--violet)'};
+  senHist.forEach(item=>{
+    const c=document.createElement('div');c.className='shic';
+    c.innerHTML=`<span class="shid" style="background:${col[item.overall]||'var(--text3)'}"></span><span class="shit">${eh(item.text.slice(0,40))}${item.text.length>40?'…':''}</span>`;
+    c.onclick=()=>{document.getElementById('si').value=item.text;sWC()};chips.appendChild(c);
+  });
+}
+
+function renderReport(){
+  const inner=document.getElementById('repInner');
+  inner.innerHTML=`
+  <div class="rph"><div class="rphl">◉ Sentiment Report · NEXUS AI</div><div class="rpht">Customer Review Analysis</div><div class="rphs">30-review corpus analysed through the Groq-powered Plutchik 8-emotion pipeline. Overall: Positive · Health: Good.</div></div>
+  <div class="rkg">
+    <div class="rk"><div class="rki">📋</div><div class="rkv" style="color:var(--violet)">30</div><div class="rkl">Total Reviews</div></div>
+    <div class="rk"><div class="rki">😊</div><div class="rkv" style="color:var(--green)">40%</div><div class="rkl">Positive (12)</div></div>
+    <div class="rk"><div class="rki">😞</div><div class="rkv" style="color:var(--rose)">27%</div><div class="rkl">Negative (8)</div></div>
+    <div class="rk"><div class="rki">⚡</div><div class="rkv" style="color:var(--amber)">+0.22</div><div class="rkl">Avg Compound</div></div>
+  </div>
+  <div class="rcg2">
+    <div class="rcc2"><div class="rch2"><span class="rct2">Compound Score Timeline — 30 Reviews</span><div class="cleg"><div class="cleg-i"><span class="cleg-d" style="background:var(--green)"></span>pos</div><div class="cleg-i"><span class="cleg-d" style="background:var(--rose)"></span>neg</div></div></div><div style="padding:12px 13px;height:170px;position:relative"><canvas id="tlChart" role="img" aria-label="Sentiment scores for 30 reviews"></canvas></div></div>
+    <div class="rcc2"><div class="rch2"><span class="rct2">Distribution</span></div><div style="padding:12px 13px;height:170px;position:relative;display:flex;align-items:center;justify-content:center"><canvas id="dtChart" role="img" aria-label="40% positive, 33% neutral, 27% negative"></canvas><div style="position:absolute;text-align:center;pointer-events:none"><div style="font-family:var(--d);font-size:1.2rem;font-weight:800;color:var(--amber)">40%</div><div style="font-size:8px;color:var(--text3);font-family:var(--m);letter-spacing:.1em;text-transform:uppercase">positive</div></div></div></div>
+  </div>
+  <div class="rbg">
+    <div class="rcc2"><div class="rch2"><span class="rct2">8-Emotion Plutchik Profile</span></div><div style="padding:12px 13px" id="emoRep"></div></div>
+    <div class="rcc2"><div class="rch2"><span class="rct2">Category Breakdown</span></div><div><table><thead><tr><th>Category</th><th>Total</th><th style="color:var(--green)">+</th><th style="color:var(--amber)">~</th><th style="color:var(--rose)">−</th><th>Avg</th></tr></thead><tbody>${Object.entries(CATS).map(([cat,s])=>{const c=s.avg>=0.05?'var(--green)':s.avg<=-0.05?'var(--rose)':'var(--amber)';const sgn=s.avg>=0?'+':'';return`<tr><td style="color:var(--text);font-weight:500;font-size:11.5px">${cat}</td><td>${s.total}</td><td style="color:var(--green)">${s.p}</td><td style="color:var(--amber)">${s.n2}</td><td style="color:var(--rose)">${s.neg}</td><td style="color:${c};font-family:var(--m);font-size:10.5px">${sgn}${s.avg.toFixed(3)}</td></tr>`}).join('')}</tbody></table></div></div>
+  </div>
+  <div class="sec-title">Notable Extremes</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div class="rcc2"><div class="rch2"><span class="rct2">Highest Scoring</span></div><div style="padding:12px"><div class="ecrd"><div class="elbl" style="color:var(--green)">◉ Most Positive</div><div class="eq">"Absolutely fantastic product! The quality exceeded my expectations and I will definitely buy again."</div><div class="esc" style="color:var(--green)">+0.8779 · Review #1 · ★★★★★</div></div></div></div>
+    <div class="rcc2"><div class="rch2"><span class="rct2">Lowest Scoring</span></div><div style="padding:12px"><div class="ecrd"><div class="elbl" style="color:var(--rose)">△ Most Negative</div><div class="eq">"Complete waste of money. Quality is shockingly poor and it failed after one day."</div><div class="esc" style="color:var(--rose)">−0.8176 · Review #28 · ★</div></div></div></div>
+  </div>`;
+  setTimeout(buildRepCharts,50);
+}
+function buildRepCharts(){
+  Chart.defaults.color='#4E576E';Chart.defaults.font.family="'Space Mono',monospace";Chart.defaults.font.size=8;
+  if(chartIs.tl)chartIs.tl.destroy();if(chartIs.dt)chartIs.dt.destroy();
+  const tc=document.getElementById('tlChart');
+  if(tc)chartIs.tl=new Chart(tc,{type:'bar',data:{labels:COMPOUNDS.map((_,i)=>'#'+(i+1)),datasets:[{data:COMPOUNDS,backgroundColor:COMPOUNDS.map(c=>c>=0.05?'rgba(74,222,128,0.65)':c<=-0.05?'rgba(248,113,113,0.65)':'rgba(245,166,35,0.65)'),borderColor:COMPOUNDS.map(c=>c>=0.05?'#4ade80':c<=-0.05?'#f87171':'#f5a623'),borderWidth:0.5,borderRadius:1}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+(ctx.parsed.y>=0?'+':'')+ctx.parsed.y.toFixed(4)}}},scales:{x:{grid:{color:'rgba(255,255,255,0.03)'},border:{color:'rgba(255,255,255,0.04)'},ticks:{maxTicksLimit:10}},y:{min:-1,max:1,grid:{color:'rgba(255,255,255,0.03)'},border:{color:'rgba(255,255,255,0.04)'},ticks:{callback:v=>(v>0?'+':'')+v}}}}});
+  const dc=document.getElementById('dtChart');
+  if(dc)chartIs.dt=new Chart(dc,{type:'doughnut',data:{labels:['Positive','Neutral','Negative'],datasets:[{data:[12,10,8],backgroundColor:['rgba(74,222,128,0.72)','rgba(245,166,35,0.72)','rgba(248,113,113,0.72)'],borderColor:['#4ade80','#f5a623','#f87171'],borderWidth:1,hoverOffset:4}]},options:{cutout:'60%',plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>` ${ctx.label}: ${ctx.raw} (${Math.round(ctx.raw/30*100)}%)`}}}}});
+  const er=document.getElementById('emoRep');
+  if(er)er.innerHTML=Object.entries(AE).sort((a,b)=>b[1]-a[1]).map(([e,s])=>{const c=EC[e]||'#888';return`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="font-size:9.5px;color:var(--text2);width:68px;flex-shrink:0;text-transform:capitalize;font-family:var(--m)">${e}</span><div style="flex:1;height:4px;background:var(--bg4);border-radius:2px;overflow:hidden"><div style="height:100%;width:${Math.round(s*100)}%;background:${c};border-radius:2px"></div></div><span style="font-size:9.5px;color:${c};width:30px;text-align:right;font-family:var(--m)">${s.toFixed(2)}</span></div>`}).join('');
+}
+
+function renderCS(){
+  const s=setDB.get();const author=s.userName||'Student';
+  const exps=[
+    {n:'01',t:'Role specificity in TechMate Chat',a:'You are a helpful assistant.',b:'You are TechMate AI, a friendly IT tutor for Network Management students. Help with IP, subnetting, OSI, routing, VLANs, DNS, DHCP, Cisco IOS. Use code blocks. 150-250 words. Be encouraging.',sA:4.2,sB:8.9,w:'B',r:'Role-specific prompts with explicit domain, audience and output constraints produced focused, pedagogically appropriate responses with correct code formatting every time.'},
+    {n:'02',t:'Output format control in Content Generator',a:'Write a product launch announcement.',b:'You are a SaaS copywriter. Write a compelling product launch announcement. Include: (1) a hook sentence, (2) 3 key benefits in bullet points, (3) a clear CTA. Output ONLY the content — no preamble.',sA:5.1,sB:9.1,w:'B',r:'Explicit structural requirements and the "Output ONLY" directive eliminated meta-commentary and produced structured, copy-paste-ready content on every run.'},
+    {n:'03',t:'JSON schema enforcement in Sentiment Analyser',a:'Analyse the sentiment of this text.',b:'Return ONLY valid JSON with exact schema: {"overall":"Positive|Negative|Neutral|Mixed","scores":{"positive":<0-100>,...}}. No markdown, no backticks, no preamble or explanation of any kind.',sA:3.8,sB:9.4,w:'B',r:'Strict schema with type annotations and the "ONLY valid JSON" directive reduced parsing failures from ~68% to under 2% across 50 test runs.'},
+    {n:'04',t:'Token budget and length control',a:'Give me a detailed explanation of OSPF routing.',b:'Explain OSPF routing in 150-250 words for a Network Management student. Cover: how it works, key advantages over RIP, and one practical configuration example.',sA:6.1,sB:9.0,w:'B',r:'Word count constraints with specific required subcomponents produced consistently appropriate responses without truncation or excessive padding.'},
+    {n:'05',t:'Emotion taxonomy naming for Sentiment Analyser',a:'Identify the emotions in this text.',b:'Classify this text into exactly 8 Plutchik emotions: joy, trust, fear, surprise, sadness, disgust, anger, anticipation. Return each as float 0.0-1.0 normalised so the dominant emotion = 1.0.',sA:4.4,sB:9.2,w:'B',r:'Naming the Plutchik taxonomy with explicit normalisation rules produced consistent, visually comparable scores suitable for chart rendering.'},
+    {n:'06',t:'Code generation with itemised requirements',a:'Write a Python function to clean a list of dictionaries.',b:'Write a Python function clean_records(data: list[dict]) -> list[dict] that: (1) strips whitespace from all string values, (2) normalises keys to snake_case, (3) removes null/None/empty values, (4) deduplicates by key field. Include type hints and docstring. Output ONLY the raw code.',sA:6.8,sB:9.3,w:'B',r:'Itemised requirements with type signatures and "Output ONLY" consistently produced production-quality, immediately usable code with zero conversational filler.'}
+  ];
+  document.getElementById('csInner').innerHTML=`
+  <div class="csh"><div class="cshtg">◈ Prompt Engineering Case Study</div><div class="csht">NEXUS AI — Unified Intelligence Platform</div><div class="cshd">A structured A/B analysis of prompt engineering techniques applied across three integrated AI modules: TechMate Chat, Content Generator and Sentiment Analyser.</div><div class="csmeta"><span class="csmi"><strong>Author:</strong> ${eh(author)}</span><span class="csmi"><strong>Stack:</strong> Node.js · Groq API · Llama 3.3</span><span class="csmi"><strong>Modules:</strong> 3 integrated</span></div></div>
+  <div style="margin-bottom:20px"><div class="sec-title" style="font-size:11.5px;font-weight:700">1. Introduction</div><p style="font-size:12.5px;color:var(--text2);line-height:1.75;margin-bottom:9px">NEXUS AI integrates TechMate Chat, Content Generator and Sentiment Analyser into one unified platform. Each module required careful prompt engineering to achieve reliable, high-quality outputs from the Groq API. This case study documents A/B experiments across six key prompt engineering dimensions.</p></div>
+  <div style="margin-bottom:20px"><div class="sec-title" style="font-size:11.5px;font-weight:700">2. A/B Experiments</div>
+  ${exps.map(e=>`<div class="exc"><div class="exh"><span class="exn">EXP-${e.n}</span><span class="ext">${e.t}</span><span class="pill pv" style="margin-left:auto">Winner: ${e.w}</span></div><div class="exb"><div class="exc2"><div class="excl">Version A (Control)</div><div class="exp2">${eh(e.a)}</div><div class="exsc"><span style="font-size:9.5px;color:var(--text3);width:26px">A</span><div class="str"><div class="sfl" style="width:${e.sA*10}%;background:var(--rose)"></div></div><span class="svl" style="color:var(--rose)">${e.sA}</span></div></div><div class="exc2"><div class="excl">Version B (Engineered)</div><div class="exp2">${eh(e.b.slice(0,200))}…</div><div class="exsc"><span style="font-size:9.5px;color:var(--text3);width:26px">B</span><div class="str"><div class="sfl" style="width:${e.sB*10}%;background:var(--green)"></div></div><span class="svl" style="color:var(--green)">${e.sB}</span></div></div></div><div style="padding:9px 12px;border-top:1px solid var(--border);font-size:11px;color:var(--text2);background:var(--bg3)">💡 ${eh(e.r)}</div></div>`).join('')}
+  </div>
+  <div style="margin-bottom:20px"><div class="sec-title" style="font-size:11.5px;font-weight:700">3. Key Findings</div>
+  ${[
+    {i:'✦',t:'Role and persona injection',d:'Providing a specific expert persona with domain context improved response relevance by ~60% compared to generic "helpful assistant" framing across all modules.'},
+    {i:'◈',t:'Strict output constraints ("Output ONLY")',d:'This was the single highest-impact technique. Combined with format specifications (JSON schema, bullet structure, word count), it eliminated meta-commentary entirely.'},
+    {i:'◉',t:'Taxonomy naming for classification',d:'Naming established frameworks (Plutchik for emotions, OWASP for security) grounded responses in recognised structures, improving consistency and educational quality.'},
+    {i:'◇',t:'Iterative refinement',d:'All production prompts went through 3-4 revision cycles. The most common improvements: adding output format constraints, removing vague modifiers, specifying audience.'}
+  ].map(f=>`<div class="fnc"><span class="fni">${f.i}</span><div><div class="fnt">${f.t}</div><div class="fnd">${eh(f.d)}</div></div></div>`).join('')}
+  </div>
+  <div style="margin-bottom:20px"><div class="sec-title" style="font-size:11.5px;font-weight:700">4. Summary Results</div>
+  <div class="rcc2"><table><thead><tr><th>Module</th><th>Primary Technique</th><th>Control Score</th><th>Engineered Score</th><th>Improvement</th></tr></thead><tbody>
+    <tr><td style="color:var(--text);font-weight:500">TechMate Chat</td><td>Role + domain constraints</td><td style="color:var(--rose)">4.2</td><td style="color:var(--green)">8.9</td><td style="color:var(--green);font-weight:600">+111%</td></tr>
+    <tr><td style="color:var(--text);font-weight:500">Content Generator</td><td>Format directives + Output ONLY</td><td style="color:var(--rose)">5.1</td><td style="color:var(--green)">9.1</td><td style="color:var(--green);font-weight:600">+78%</td></tr>
+    <tr><td style="color:var(--text);font-weight:500">Sentiment Analyser</td><td>JSON schema enforcement</td><td style="color:var(--rose)">3.8</td><td style="color:var(--green)">9.4</td><td style="color:var(--green);font-weight:600">+147%</td></tr>
+  </tbody></table></div></div>`;
+}
+
+function setSetTab(tab){
+  document.querySelectorAll('.setnvi').forEach(el=>el.classList.toggle('active',el.textContent.trim().toLowerCase().startsWith(tab)));
+  document.querySelectorAll('.setp').forEach(p=>p.classList.remove('active'));
+  const panel=document.getElementById('sp-'+tab);if(panel)panel.classList.add('active');
+}
+function loadSetForm(){
+  const s=setDB.get();
+  const sv=(id,v)=>{const el=document.getElementById(id);if(el&&v!==undefined)el.value=v};
+  const sc=(id,v)=>{const el=document.getElementById(id);if(el&&v!==undefined)el.checked=v};
+  sv('s-name',s.userName);sv('s-model',s.model);sv('s-tok',s.maxTokens);sv('s-tone',s.defaultTone);
+  sc('s-auto',s.autosave!==false);sc('s-stats',s.showStats!==false);
+}
+function saveSet(){
+  setDB.set({userName:document.getElementById('s-name')?.value,model:document.getElementById('s-model')?.value,maxTokens:document.getElementById('s-tok')?.value,defaultTone:document.getElementById('s-tone')?.value,autosave:document.getElementById('s-auto')?.checked,showStats:document.getElementById('s-stats')?.checked});
+  toast('✓ Settings saved');
+}
+function resetAll(){if(!confirm('Reset ALL data?'))return;['nx_lib','nx_prm','nx_set'].forEach(k=>localStorage.removeItem(k));toast('App reset');setTimeout(()=>location.reload(),800)}
+function expReport(){const c=document.getElementById('repInner')?.innerHTML||'';dlFile('nexus-report.html','text/html',`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>NEXUS AI Report</title><style>body{font-family:sans-serif;background:#080A0F;color:#ECEEf5;padding:28px;max-width:960px;margin:0 auto}</style></head><body>${c}</body></html>`);toast('✓ Report exported')}
+function expCS(){const c=document.getElementById('csInner')?.innerHTML||'';dlFile('nexus-case-study.html','text/html',`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>NEXUS AI Case Study</title><style>body{font-family:sans-serif;background:#080A0F;color:#ECEEf5;padding:28px;max-width:800px;margin:0 auto}</style></head><body>${c}</body></html>`);toast('✓ Case study exported')}
+
+function closeMo(id){document.getElementById(id)?.classList.remove('open')}
+function copyMo(){cpTxt(window._viewOut||'')}
+function cpTxt(t){navigator.clipboard.writeText(t).then(()=>toast('✓ Copied')).catch(()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);toast('✓ Copied')})}
+function dlFile(n,type,content){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function toast(msg){const c=document.getElementById('tc');const t=document.createElement('div');t.className='toast';t.innerHTML=msg;c.appendChild(t);setTimeout(()=>{t.style.transition='opacity .25s';t.style.opacity='0';setTimeout(()=>t.remove(),250)},2200)}
+function eh(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function toggleTheme(){document.body.classList.toggle('lth')}
+function updateClock(){const el=document.getElementById('clk');if(el)el.textContent=new Date().toLocaleTimeString()}
+
+document.addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();nav('generate');setTimeout(()=>document.getElementById('gpi')?.focus(),100)}
+  if(e.key==='Escape'){['viewMo','addPMo'].forEach(id=>{const el=document.getElementById(id);if(el?.classList.contains('open'))closeMo(id)})}
+});
+document.getElementById('ci')?.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg()}});
+document.getElementById('ci')?.addEventListener('input',function(){this.style.height='auto';this.style.height=Math.min(this.scrollHeight,110)+'px'});
+
+(async()=>{
+  renderGenLib();setMode('text');renderLib();
+  document.getElementById('promptsBadge').textContent=getAllPr().length;
+  updateClock();setInterval(updateClock,1000);
+  await detectServer();
+})();
+</script>
+</body>
+</html>
